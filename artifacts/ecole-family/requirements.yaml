@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For premium page transitions and scroll-triggered animations"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+
+images:
+  - path: "artifacts/ecole-family/public/images/hero-bg.png"
+    description: "Soft, light, and airy abstract gradient mesh background in very light pastel purple, lilac, and white. Elegant, minimal, premium, out of focus."
+    aspect_ratio: "16:9"
+  - path: "artifacts/ecole-family/public/images/logo.png"
+    description: "Elegant modern minimal logo mark for a premium language school. Deep purple icon on transparent background. Clean, friendly, organic shapes."
+    aspect_ratio: "1:1"
+
+notes:
+  - Using generated useSubmitContact hook from @workspace/api-client-react for the contact form
+  - All form fields map exactly to ContactRequest schema

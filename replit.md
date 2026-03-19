@@ -1,3 +1,32 @@
+# Écôle Family – Online Language School Website
+
+## Project Overview
+
+A modern, conversion-focused 5-page Czech-language website for Écôle Family (ecolefamily.cz), an online language school.
+
+**Primary goal:** Generate leads via contact form submissions and phone calls.
+
+## Pages
+1. `/` – Homepage with hero, benefits, how it works, languages, testimonials, pricing, CTAs
+2. `/francouzstina` – French course page (SEO: "kurzy francouzštiny online")
+3. `/spanelstina` – Spanish course page (SEO: "kurzy španělštiny online")
+4. `/anglictina` – English course page (SEO: "kurzy angličtiny online")
+5. `/o-nas` – About & Contact page with working contact form
+
+## Stack
+
+- **Frontend:** React + Vite (artifacts/ecole-family)
+- **Backend:** Express 5 API server (artifacts/api-server)
+- **Database:** PostgreSQL + Drizzle ORM (contacts table for leads)
+- **Contact API:** POST /api/contact → saves to contacts table
+
+## Contact Form
+- Endpoint: POST /api/contact
+- Fields: name, email, phone (optional), language, message (optional)
+- All submissions stored in the `contacts` DB table
+
+---
+
 # Workspace
 
 ## Overview

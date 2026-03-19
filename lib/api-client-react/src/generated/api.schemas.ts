@@ -8,3 +8,31 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type ContactRequestLanguage =
+  (typeof ContactRequestLanguage)[keyof typeof ContactRequestLanguage];
+
+export const ContactRequestLanguage = {
+  french: "french",
+  spanish: "spanish",
+  english: "english",
+  other: "other",
+} as const;
+
+export interface ContactRequest {
+  /** @minLength 1 */
+  name: string;
+  email: string;
+  phone?: string;
+  language: ContactRequestLanguage;
+  message?: string;
+}
+
+export interface ContactResponse {
+  success: boolean;
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

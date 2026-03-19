@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Ecole Family – Online Language School"
+version = "1.0.0"
+id = "artifacts/ecole-family"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18944
+
+[services.development]
+run = "pnpm --filter @workspace/ecole-family run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ecole-family", "run", "build" ]
+publicDir = "artifacts/ecole-family/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18944"
+BASE_PATH = "/"
