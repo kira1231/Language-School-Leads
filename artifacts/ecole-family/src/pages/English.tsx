@@ -1,45 +1,25 @@
 import CourseTemplate from "@/components/CourseTemplate";
-import TestimonialCard from "@/components/TestimonialCard";
+import { WA_MESSAGES } from "@/config";
 
 export default function English() {
   return (
     <CourseTemplate
-      language="english"
-      emoji="🇬🇧"
-      title="Kurzy angličtiny online – angličtina pro skutečný život"
-      subtitle="Přestaňte řešit předpřítomný čas a začněte mluvit sebevědomě na callech i na dovolené. Učíme angličtinu tak, jak se opravdu používá."
-      whoIsItFor={[
-        "Věční začátečníci, kteří potřebují rozmluvit",
-        "Profesionálové připravující se na pracovní pohovor",
-        "Manažeři, kteří potřebují plynule prezentovat online",
-        "Studenti připravující se na cestu do zahraničí",
+      lang="Angličtina"
+      langGenitive="angličtiny"
+      pageId="anglictina"
+      whatsappMessage={WA_MESSAGES.english}
+      title="Kurzy angličtiny online – individuální lekce angličtiny | Écôle Family"
+      metaDesc="Individuální online kurzy angličtiny 1 na 1. Pro práci, cestování i relokaci. Zkušební lekce 490 Kč / 60 min."
+      h1="Kurzy angličtiny online – individuální lekce angličtiny"
+      intro="Angličtina otevírá dveře k práci, cestování i každodenní komunikaci. Naše individuální lekce 1 na 1 vás dostanou tam, kde skupinový kurz nestačil. Přestaňte se bát promluvit."
+      whoForItems={[
+        "Pracovní pohovory",
+        "Mezinárodní schůzky",
+        "Cestování do zahraničí",
+        "Studium v angličtině"
       ]}
-      results={[
-        "Dokonalá příprava na anglické pohovory a meetingy",
-        "Konec bloků a zadrhávání při hledání slovíček",
-        "Výrazně lepší a sebevědomější výslovnost",
-        "Schopnost argumentovat a vyjadřovat své myšlenky",
-      ]}
-      pricing="590 - 890 Kč"
-      testimonials={
-        <>
-          <TestimonialCard 
-            name="Lucie V." 
-            course="Business English" 
-            text="Potřebovala jsem se připravit na důležitý pracovní pohovor v angličtině. S lektorkou jsme nasimulovaly těžké otázky. Byla jsem pak mnohem jistější a práci jsem dostala!"
-          />
-          <TestimonialCard 
-            name="David H." 
-            course="Angličtina pro IT" 
-            text="Měl jsem blok mluvit před kolegy ze zahraničí. Trénink prezentací 1-on-1 mě neskutečně posunul dopředu."
-          />
-          <TestimonialCard 
-            name="Jana M." 
-            course="Konverzační angličtina" 
-            text="Skvělý přístup, hodina vždy uteče jako voda a my probereme spoustu zajímavých témat. Tohle není učení, tohle je radost."
-          />
-        </>
-      }
+      whyItems="Angličtina se naučí mluvením, ne čtením pouček. Ve skupině mluvíte maximálně 10% hodiny. U nás mluvíte celých 60 minut a lektor opravuje pouze vaše konkrétní chyby."
+      testimonialIndices={[1, 4, 0]}
     />
   );
 }

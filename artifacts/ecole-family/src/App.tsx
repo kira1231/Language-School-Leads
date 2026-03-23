@@ -9,8 +9,12 @@ import Home from "@/pages/Home";
 import French from "@/pages/French";
 import Spanish from "@/pages/Spanish";
 import English from "@/pages/English";
+import German from "@/pages/German";
+import Italian from "@/pages/Italian";
 import About from "@/pages/About";
+import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,14 +32,19 @@ function Router() {
       <main className="flex-grow">
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/anglictina" component={English} />
           <Route path="/francouzstina" component={French} />
           <Route path="/spanelstina" component={Spanish} />
-          <Route path="/anglictina" component={English} />
+          <Route path="/nemcina" component={German} />
+          <Route path="/italstina" component={Italian} />
           <Route path="/o-nas" component={About} />
+          <Route path="/kontakt" component={Contact} />
           <Route component={NotFound} />
         </Switch>
       </main>
       <Footer />
+      {/* Floating WhatsApp on all pages */}
+      <FloatingWhatsApp />
     </div>
   );
 }

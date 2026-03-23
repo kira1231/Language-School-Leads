@@ -2,28 +2,46 @@
 
 ## Project Overview
 
-A modern, conversion-focused 5-page Czech-language website for Écôle Family (ecolefamily.cz), an online language school.
+A production-ready, conversion-focused 8-page Czech website for Écôle Family (ecolefamily.cz), an online language school.
 
-**Primary goal:** Generate leads via contact form submissions and phone calls.
+**Primary goal:** Get users to write on WhatsApp. Secondary: lead form submission to Telegram + DB.
 
 ## Pages
-1. `/` – Homepage with hero, benefits, how it works, languages, testimonials, pricing, CTAs
-2. `/francouzstina` – French course page (SEO: "kurzy francouzštiny online")
-3. `/spanelstina` – Spanish course page (SEO: "kurzy španělštiny online")
-4. `/anglictina` – English course page (SEO: "kurzy angličtiny online")
-5. `/o-nas` – About & Contact page with working contact form
+1. `/` – Homepage (full structure: hero, benefits, how it works, languages, pricing, teachers, testimonials, quiz, FAQ, CTA+form)
+2. `/anglictina` – English course (SEO: "kurzy angličtiny online")
+3. `/francouzstina` – French course (SEO: "kurzy francouzštiny online")
+4. `/spanelstina` – Spanish course (SEO: "kurzy španělštiny online")
+5. `/nemcina` – German course (SEO: "kurzy němčiny online")
+6. `/italstina` – Italian course (SEO: "kurzy italštiny online")
+7. `/o-nas` – About page
+8. `/kontakt` – Contact page
+
+## Key Features
+- WhatsApp CTA on every page (header, sections, floating button, footer)
+- WhatsApp number: 380931822238 (defined in src/config.ts)
+- Page-specific WhatsApp prefilled messages (e.g. "z angličtiny" on English page)
+- Lead form → POST /api/lead → saves to DB + sends Telegram notification
+- Floating WhatsApp button on all pages (bottom-right)
+- No phone numbers displayed anywhere
+- SEO: unique title/meta/H1 per page
+- Pricing: 490 Kč trial, 4390 Kč / 8 lessons, 6390 Kč / 12 lessons
 
 ## Stack
-
 - **Frontend:** React + Vite (artifacts/ecole-family)
 - **Backend:** Express 5 API server (artifacts/api-server)
-- **Database:** PostgreSQL + Drizzle ORM (contacts table for leads)
-- **Contact API:** POST /api/contact → saves to contacts table
+- **Database:** PostgreSQL + Drizzle ORM (leads table)
+- **Lead API:** POST /api/lead → DB + Telegram
 
-## Contact Form
-- Endpoint: POST /api/contact
-- Fields: name, email, phone (optional), language, message (optional)
-- All submissions stored in the `contacts` DB table
+## Lead Form
+- Endpoint: POST /api/lead
+- Fields: name, contact (WhatsApp/email), language (auto from page), page (auto), pageUrl (auto)
+- Saved to `leads` DB table
+- Telegram notification via TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID secrets
+
+## Configuration (src/config.ts)
+- WHATSAPP_NUMBER — change to update all WhatsApp links site-wide
+- CONTACT_EMAIL — email shown in footer/contact page
+- WA_MESSAGES — per-language WhatsApp prefilled messages
 
 ---
 

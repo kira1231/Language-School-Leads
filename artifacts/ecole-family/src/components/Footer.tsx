@@ -1,53 +1,47 @@
 import { Link } from "wouter";
+import { CONTACT_EMAIL } from "@/config";
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-foreground text-white/80 py-12 md:py-16">
+    <footer className="bg-[#0A0A0A] text-white pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
-          
-          <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 group mb-4">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                alt="Ecole Family Logo" 
-                className="h-8 w-8 object-contain brightness-0 invert"
-              />
-              <span className="font-display font-bold text-2xl tracking-tight text-white">
-                Écôle Family
-              </span>
-            </Link>
-            <p className="text-white/60 max-w-sm mb-6 leading-relaxed">
-              Přestaňte se učit jazyk, začněte jím mluvit. Individuální online lekce zaměřené na skutečnou komunikaci v reálném životě.
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div className="lg:col-span-2">
+            <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Écôle Family" className="h-10 w-auto object-contain mb-6 brightness-0 invert opacity-90" />
+            <p className="text-white/60 text-lg leading-relaxed max-w-md">
+              Individuální online lekce angličtiny, francouzštiny, španělštiny, němčiny a italštiny. Přestaňte se jazyky učit, začněte jimi mluvit.
             </p>
           </div>
-
+          
           <div>
-            <h4 className="text-white font-semibold text-lg mb-4">Jazykové kurzy</h4>
-            <ul className="space-y-3">
-              <li><Link href="/francouzstina" className="hover:text-primary-foreground transition-colors">Francouzština</Link></li>
-              <li><Link href="/spanelstina" className="hover:text-primary-foreground transition-colors">Španělština</Link></li>
-              <li><Link href="/anglictina" className="hover:text-primary-foreground transition-colors">Angličtina</Link></li>
+            <h4 className="font-bold text-lg mb-6 tracking-wide text-white/90">Kurzy</h4>
+            <ul className="space-y-4 text-white/60">
+              <li><Link href="/anglictina" className="hover:text-primary transition-colors">Angličtina</Link></li>
+              <li><Link href="/francouzstina" className="hover:text-primary transition-colors">Francouzština</Link></li>
+              <li><Link href="/spanelstina" className="hover:text-primary transition-colors">Španělština</Link></li>
+              <li><Link href="/nemcina" className="hover:text-primary transition-colors">Němčina</Link></li>
+              <li><Link href="/italstina" className="hover:text-primary transition-colors">Italština</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-lg mb-4">Kontakt</h4>
-            <ul className="space-y-3">
-              <li><Link href="/o-nas" className="hover:text-primary-foreground transition-colors">O nás</Link></li>
-              <li><a href="mailto:info@ecolefamily.cz" className="hover:text-primary-foreground transition-colors">info@ecolefamily.cz</a></li>
-              <li><a href="tel:+420777123456" className="hover:text-primary-foreground transition-colors">+420 777 123 456</a></li>
+            <h4 className="font-bold text-lg mb-6 tracking-wide text-white/90">O nás</h4>
+            <ul className="space-y-4 text-white/60">
+              <li><Link href="/o-nas" className="hover:text-primary transition-colors">Náš příběh</Link></li>
+              <li><Link href="/kontakt" className="hover:text-primary transition-colors">Kontakt</Link></li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors block mt-6">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
             </ul>
           </div>
-
         </div>
         
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
-          <p>© {new Date().getFullYear()} Écôle Family. Všechna práva vyhrazena.</p>
-          <div className="flex gap-4">
-            <Link href="#" className="hover:text-white transition-colors">Obchodní podmínky</Link>
-            <Link href="#" className="hover:text-white transition-colors">Ochrana osobních údajů</Link>
-          </div>
+        <div className="pt-8 border-t border-white/10 text-center md:text-left text-white/40 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+          <p>© {currentYear} Écôle Family. Všechna práva vyhrazena.</p>
         </div>
       </div>
     </footer>
