@@ -1,0 +1,832 @@
+Build a production-ready multi-page website for an online language school called Ecole Family.
+
+DOMAIN:
+ecolefamily.cz
+
+LANGUAGE OF WEBSITE:
+All visible website text must be in natural Czech.
+
+IMPORTANT:
+This website must not be just visually nice. It must be a conversion-focused website with:
+1. working WhatsApp CTA flow,
+2. working lead form flow to Telegram,
+3. clean SEO-friendly page structure,
+4. mobile-first responsive design,
+5. trust-building, modern copy,
+6. clear conversion logic.
+
+==================================================
+1. BUSINESS GOAL
+==================================================
+
+Primary goal:
+- Get users to write on WhatsApp.
+
+Secondary goal:
+- Get users to submit a short lead form.
+
+Do NOT emphasize phone calls.
+Do NOT create "call us" buttons.
+Phone is not a contact method on the website.
+
+==================================================
+2. BRAND
+==================================================
+
+School name:
+Ecole Family
+
+Use the provided uploaded logo file.
+Improve logo quality only if possible, but do NOT change:
+- composition
+- colors
+- style
+- wording
+
+Use the logo colors as the base for the website color palette.
+
+Design direction:
+- modern
+- friendly
+- warm
+- soft
+- slightly playful
+- youthful but still trustworthy for paying adults
+- rounded corners
+- soft shadows
+- airy spacing
+- purple-based brand palette inspired by logo
+- subtle gradients
+- clean “pill” style buttons
+- slight TikTok/startup vibe
+- consistent visual style across all pages
+
+Optional:
+- tasteful icons
+- soft illustration elements
+- slight 3D-style UI touches
+- light animation only if it does not slow the site down
+
+Important:
+The site should feel polished and modern, not childish or messy.
+
+==================================================
+3. TARGET AUDIENCE
+==================================================
+
+- Adults in Czech Republic
+- Czech-speaking audience
+- mostly 18+
+- people interested in language learning for:
+  - work
+  - relocation
+  - travel
+  - immigration
+  - personal growth
+  - everyday communication
+
+==================================================
+4. LANGUAGES OFFERED / SITE PAGES
+==================================================
+
+Create a multi-page site with navigation.
+
+Required pages:
+1. Homepage
+2. Kurzy angličtiny online
+3. Kurzy francouzštiny online
+4. Kurzy španělštiny online
+5. Kurzy němčiny online
+6. Kurzy italštiny online
+7. O nás
+8. Kontakt
+
+All course pages must be separate pages.
+
+==================================================
+5. CORE OFFER
+==================================================
+
+Offer structure:
+
+Zkušební lekce:
+- 490 Kč / 60 min
+
+Balíčky:
+- 8 lekcí: 4390 Kč
+- 12 lekcí: 6390 Kč
+
+Important business messaging:
+- Trial lesson is paid because it is a full 60-minute lesson
+- Lessons are 1-on-1 with a teacher
+- This is more effective than group lessons
+- Flexible schedule
+- Personal pace
+- Support outside lessons via chat with teacher
+- Lessons are focused on real student needs
+
+Main conversion logic:
+- First sell the paid trial lesson
+- After the trial lesson, user can continue with packages
+- Most CTA language should support the trial lesson conversion
+
+==================================================
+6. CONTACT / LEAD LOGIC
+==================================================
+
+Primary contact method:
+- WhatsApp
+
+Secondary contact method:
+- lead form that sends to Telegram
+
+No phone-call oriented contact.
+
+WhatsApp buttons should open WhatsApp chat with prefilled text.
+
+Lead form should be very short and minimal.
+
+==================================================
+7. WHATSAPP SETUP
+==================================================
+
+WhatsApp number:
+Use this number in international format without spaces in the final link:
+380931822238
+
+All WhatsApp CTA buttons must open WhatsApp with a prefilled message.
+
+Prefilled message:
+"Dobrý den, mám zájem o zkušební lekci z [JAZYK]."
+
+Important logic:
+- On general pages where language is not specific, use:
+  "Dobrý den, mám zájem o zkušební lekci."
+- On language-specific pages, automatically include the language, for example:
+  - angličtiny
+  - francouzštiny
+  - španělštiny
+  - němčiny
+  - italštiny
+
+Examples:
+English page:
+"Dobrý den, mám zájem o zkušební lekci z angličtiny."
+
+French page:
+"Dobrý den, mám zájem o zkušební lekci z francouzštiny."
+
+Spanish page:
+"Dobrý den, mám zájem o zkušební lekci ze španělštiny."
+
+German page:
+"Dobrý den, mám zájem o zkušební lekci z němčiny."
+
+Italian page:
+"Dobrý den, mám zájem o zkušební lekci z italštiny."
+
+Keep WhatsApp number configurable in one place only.
+
+Create:
+- header CTA
+- section CTAs
+- floating WhatsApp button on all pages
+
+Floating button must not be too intrusive and must not overlap important UI on mobile.
+
+==================================================
+8. TELEGRAM LEAD FORM INTEGRATION
+==================================================
+
+The lead form must send submissions to Telegram via backend.
+
+Use environment variables / Replit Secrets only:
+- TELEGRAM_BOT_TOKEN
+- TELEGRAM_CHAT_ID
+
+Do NOT hardcode secrets in the source code.
+
+Backend:
+- Node.js + Express
+- POST /lead endpoint
+
+Telegram message format:
+"Nová poptávka z webu
+
+Jméno: ...
+Kontakt: ...
+Jazyk/stránka: ...
+Stránka URL: ...
+Čas: ..."
+
+Important:
+The form itself should have only these fields:
+- Jméno (required)
+- Kontakt (required)
+
+Language must NOT be entered manually.
+Language must be determined automatically from the page where the form was submitted.
+
+Examples:
+- If form is submitted from English page, Telegram message should indicate angličtina
+- If from French page, francouzština
+- If from homepage or contact page, indicate something like:
+  "obecná poptávka / hlavní stránka"
+  or
+  "kontakt / obecná poptávka"
+
+Also send:
+- page identifier
+- page URL if possible
+- timestamp
+
+Handle Telegram errors gracefully.
+Do not crash server if Telegram API fails.
+
+==================================================
+9. FORM STRUCTURE
+==================================================
+
+Use a very short minimal form with only:
+- Jméno
+- Kontakt (WhatsApp / e-mail)
+
+No extra required fields.
+
+Form can appear on:
+- homepage
+- language pages
+- contact page
+- optionally modal
+
+Form validation:
+- required fields cannot be empty
+- trim spaces
+- reject input that is only spaces
+- disable submit button during sending
+- show loading state
+- show success state
+- show error state
+- clear form after success
+- prevent duplicate submission on double click
+
+Success message in Czech:
+"Děkujeme! Ozveme se vám co nejdříve."
+
+Error message in Czech:
+"Něco se nepodařilo. Zkuste to prosím znovu nebo nám napište na WhatsApp."
+
+==================================================
+10. SITE STRUCTURE / LAYOUT
+==================================================
+
+Create a reusable layout for all pages:
+
+Header:
+- logo
+- navigation
+- CTA button
+
+Navigation items:
+- Domů
+- Angličtina
+- Francouzština
+- Španělština
+- Němčina
+- Italština
+- O nás
+- Kontakt
+
+Footer:
+- short trust text
+- email
+- page links
+- no phone number emphasis
+
+Use 1 consistent layout system across pages.
+
+==================================================
+11. HOMEPAGE STRUCTURE
+==================================================
+
+Build homepage with strong conversion flow.
+
+11.1 HERO SECTION
+H1:
+"Online jazykové kurzy – individuální lekce angličtiny, francouzštiny, španělštiny, němčiny a italštiny"
+
+Subheadline:
+"Učte se 1 na 1 s lektorem. Efektivněji než ve skupině, vlastním tempem a s podporou i mezi lekcemi."
+
+Buttons:
+- Zarezervovat zkušební lekci
+- Napsat na WhatsApp
+
+Add trust bullets:
+- 60 minut 1 na 1
+- flexibilní rozvrh
+- podpora v chatu
+- lekce online odkudkoliv
+
+11.2 WHY INDIVIDUAL LESSONS WORK BETTER
+Explain clearly why 1:1 is better than group classes:
+- no waiting for others
+- no pressure to keep up with group
+- more speaking time
+- more personal feedback
+- difficult topics can be repeated
+- faster progress for busy adults
+
+11.3 WHO IT IS FOR
+Create blocks/cards for:
+- práce a kariéra
+- cestování
+- stěhování do zahraničí
+- každodenní komunikace
+- nový život v cizině
+
+11.4 HOW IT WORKS
+4-step section:
+1. Rezervujete si zkušební lekci
+2. Spojíme vás s lektorem
+3. Na první lekci zjistíme vaši úroveň a cíle
+4. Pokračujete balíčkem, který vám dává smysl
+
+11.5 PRICING
+Pricing cards:
+- Zkušební lekce – 490 Kč / 60 min
+- 8 lekcí – 4390 Kč
+- 12 lekcí – 6390 Kč
+
+Add this explanatory note:
+"Zkušební lekce je placená, protože jde o plnohodnotnou 60minutovou lekci, ne jen krátkou konzultaci."
+
+Each pricing card must have CTA.
+
+11.6 TEACHERS
+Create believable teacher cards.
+Important:
+- mostly Slavic profiles
+- one more international profile is acceptable
+- not all teachers should feel the same
+- levels can vary from B2 to C2
+- each card should mention style, strengths, and teaching vibe
+- keep realistic, warm, trustworthy
+- use generated placeholder profile images if needed, but keep consistent style
+
+11.7 TESTIMONIALS
+Create 6–8 realistic testimonials in Czech.
+They must vary in tone and length:
+- one more emotional
+- one more dry/businesslike
+- one short
+- one longer
+- one about relocation
+- one about work
+- one about teacher personality
+- one about flexibility
+- one about confidence speaking
+- one from a busy adult / parent if useful
+
+Testimonials must not look copied or robotic.
+
+11.8 FAQ
+Include:
+- Proč je zkušební lekce placená?
+- Jsou lekce opravdu individuální?
+- Jak rychle uvidím výsledky?
+- Učíte i úplné začátečníky?
+- Můžu změnit lektora?
+- Co když mi nevyhovuje termín?
+- Dostanu podporu i mimo lekci?
+- Jak dlouhá je lekce?
+
+11.9 MINI LEVEL TEST
+Create a simple 5-question UI test block.
+This should be informative and engaging, not a fake exact level detector.
+After completion show CTA:
+"Chcete zjistit svou skutečnou úroveň? Rezervujte si zkušební lekci."
+
+11.10 FINAL CTA
+Strong section at end:
+"Začněte ještě dnes"
+
+Buttons:
+- Napsat na WhatsApp
+- Zarezervovat zkušební lekci
+
+==================================================
+12. COURSE PAGE STRUCTURE
+==================================================
+
+Each language page must be SEO-oriented and unique enough.
+
+Required structure for each course page:
+- unique title tag
+- unique meta description
+- unique H1
+- intro section
+- benefits
+- who it is for
+- why 1-on-1 works for this language
+- pricing block
+- testimonials snippet
+- FAQ snippet
+- CTA block
+- internal links to other course pages and homepage
+
+Do not duplicate the same text across all pages.
+Make content meaningfully different.
+
+Suggested headings:
+
+English page:
+H1: "Kurzy angličtiny online – individuální lekce angličtiny"
+Focus:
+- work
+- travel
+- relocation
+- confidence in speaking
+
+French page:
+H1: "Kurzy francouzštiny online – individuální lekce francouzštiny"
+Focus:
+- travel
+- culture
+- relocation
+- work
+- everyday communication
+
+Spanish page:
+H1: "Kurzy španělštiny online – individuální lekce španělštiny"
+Focus:
+- travel
+- joy of speaking
+- everyday use
+- confidence
+- flexibility
+
+German page:
+H1: "Kurzy němčiny online – individuální lekce němčiny"
+Focus:
+- structure
+- work
+- relocation
+- practical communication
+
+Italian page:
+H1: "Kurzy italštiny online – individuální lekce italštiny"
+Focus:
+- travel
+- lifestyle
+- communication
+- motivation
+- enjoyable learning
+
+Each language page should have WhatsApp CTA with language-specific prefilled message.
+
+Each language page form submission to Telegram must auto-assign the correct language based on page.
+
+==================================================
+13. ABOUT PAGE
+==================================================
+
+Create a warm, trust-building page "O nás".
+
+Tone:
+- believable
+- human
+- friendly
+- professional
+
+Create a story of a small team, not a fake corporation.
+
+Suggested content direction:
+- We wanted to make language learning more personal and effective
+- Group lessons often waste time
+- Adults need flexible, practical lessons
+- We focus on real communication and individual support
+- Each student gets attention and a plan that fits
+
+Add section:
+"Proč to děláme jinak"
+
+End with CTA to WhatsApp and trial lesson form.
+
+==================================================
+14. CONTACT PAGE
+==================================================
+
+Create a simple conversion-focused contact page.
+
+Include:
+- short intro
+- short form
+- WhatsApp CTA block
+- visible email address
+
+Do NOT highlight phone calling.
+
+Use contact email with the domain ecolefamily.cz.
+If no real inbox setup exists yet, use a reasonable placeholder email such as:
+info@ecolefamily.cz
+
+Also can use one more support-style email if needed:
+hello@ecolefamily.cz
+
+Keep emails editable in one place if possible.
+
+==================================================
+15. SEO REQUIREMENTS
+==================================================
+
+All pages must have:
+- proper title tag
+- meta description
+- H1
+- logical H2/H3 hierarchy
+- internal links
+- readable natural Czech
+- keyword-aware but not stuffed
+
+Keyword direction:
+- kurzy angličtiny online
+- online lekce angličtiny
+- individuální lekce angličtiny
+- kurzy francouzštiny online
+- online lekce francouzštiny
+- kurzy španělštiny online
+- online lekce španělštiny
+- kurzy němčiny online
+- online lekce němčiny
+- kurzy italštiny online
+- online lekce italštiny
+
+Use keywords naturally in headings and text.
+
+==================================================
+16. TECH STACK
+==================================================
+
+Use:
+- Node.js
+- Express
+- static frontend files
+- maintainable structure
+
+Suggested structure:
+- server.js
+- package.json
+- public/
+  - index.html
+  - english.html
+  - french.html
+  - spanish.html
+  - german.html
+  - italian.html
+  - about.html
+  - contact.html
+  - styles.css
+  - script.js
+  - assets/
+
+Optional:
+- use reusable JS/CSS patterns
+- keep project understandable in Replit
+
+==================================================
+17. RESPONSIVE / MOBILE-FIRST
+==================================================
+
+Mobile-first is critical.
+
+The first screen on mobile must clearly show:
+- what the school offers
+- that lessons are 1-on-1
+- one primary CTA
+- one secondary CTA
+
+Requirements:
+- mobile navigation must work well
+- buttons must be large enough
+- pricing cards must stay readable
+- forms must be easy to fill on phone
+- floating WhatsApp button must not break layout
+- spacing must remain clean on mobile and desktop
+
+==================================================
+18. ACCESSIBILITY / PERFORMANCE
+==================================================
+
+- adequate contrast
+- legible text
+- keyboard-friendly form usage
+- reasonable alt text on important images
+- avoid overly heavy libraries
+- optimize images
+- avoid large blocking assets
+- animations should be subtle and lightweight
+
+==================================================
+19. TRUST / REALISM RULES
+==================================================
+
+Do not use fake exaggerated marketing claims such as:
+- “fluency guaranteed”
+- “best school in Czech Republic”
+- “speak perfectly in 7 days”
+
+Keep copy persuasive but believable.
+
+Teacher profiles must feel human.
+Testimonials must feel varied and realistic.
+Do not make the site feel fake or overhyped.
+
+==================================================
+20. ERROR HANDLING / EDGE CASES
+==================================================
+
+Think through and implement all of these:
+
+A. User clicks WhatsApp button
+- must open proper WhatsApp link
+- prefilled message must match correct page
+
+B. User submits valid form
+- frontend validates
+- backend receives data
+- Telegram message is sent
+- success message is shown
+
+C. User submits empty form
+- inline validation blocks submission
+
+D. User submits spaces only
+- validation blocks submission
+
+E. User double-clicks submit
+- duplicate submission is prevented
+
+F. Telegram API fails
+- server does not crash
+- frontend shows friendly error
+- WhatsApp remains available as fallback
+
+G. Missing Telegram env variables
+- app should fail clearly or show clear server warning
+- explain missing setup
+
+H. Mobile layout
+- floating button does not overlap form fields or key CTA buttons
+
+I. Form submitted from different pages
+- correct page/language must be included automatically in Telegram notification
+
+==================================================
+21. CTA RULES
+==================================================
+
+Use consistent CTA texts in Czech:
+- Zarezervovat zkušební lekci
+- Napsat na WhatsApp
+
+Primary CTA hierarchy:
+- WhatsApp first
+- form second
+
+Do not over-spam buttons, but place them strategically:
+- hero
+- pricing
+- after key trust/benefit blocks
+- footer CTA
+- floating WhatsApp button
+
+Add classes or data attributes so CTA clicks can be tracked later.
+
+==================================================
+22. SELF-CHECK BEFORE FINISHING
+==================================================
+
+Before saying the project is complete, verify:
+
+CONTENT:
+- all pages exist
+- all text is in Czech
+- homepage structure is complete
+- course pages are unique enough
+- prices are correct
+- contact logic is consistent
+
+NAVIGATION:
+- all internal links work
+- header and footer links work
+- mobile menu works
+
+WHATSAPP:
+- all WhatsApp buttons work
+- page-specific messages work correctly
+- floating button works on all pages
+
+FORM:
+- only 2 fields are visible
+- validation works
+- loading state works
+- success state works
+- error state works
+- duplicate submissions prevented
+
+TELEGRAM:
+- POST /lead exists
+- uses TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID from env
+- no secrets hardcoded
+- includes page/language/page URL/timestamp in Telegram message
+- handles API errors safely
+
+RESPONSIVE:
+- homepage looks good on mobile
+- course pages look good on mobile
+- contact page form is usable on mobile
+- floating WhatsApp button does not cover important content
+
+SEO:
+- unique title/meta/H1 on each page
+- logical heading hierarchy
+- internal linking present
+
+==================================================
+23. SCENARIO TESTS TO RUN
+==================================================
+
+Run through these end-to-end scenarios conceptually and in code:
+
+Scenario 1:
+User lands on homepage and clicks WhatsApp.
+Expected:
+WhatsApp opens with general prefilled message.
+
+Scenario 2:
+User lands on French page and clicks WhatsApp.
+Expected:
+WhatsApp opens with message mentioning francouzština.
+
+Scenario 3:
+User lands on German page and submits form.
+Expected:
+Telegram receives lead with page/language = němčina.
+
+Scenario 4:
+User lands on homepage and submits form.
+Expected:
+Telegram receives a general lead from homepage.
+
+Scenario 5:
+User opens contact page, tries empty form, sees validation.
+Then fills correct data and submits successfully.
+
+Scenario 6:
+Telegram API temporarily fails.
+Expected:
+frontend shows error,
+server stays alive,
+user can still use WhatsApp CTA.
+
+Scenario 7:
+Mobile user opens homepage.
+Expected:
+clear first screen,
+working CTA buttons,
+no broken layout.
+
+==================================================
+24. FINAL DELIVERY REQUIREMENTS
+==================================================
+
+When finished, explain clearly:
+1. where to upload the logo file
+2. where to edit text later
+3. where to change WhatsApp number
+4. where to set TELEGRAM_BOT_TOKEN in Replit Secrets
+5. where to set TELEGRAM_CHAT_ID in Replit Secrets
+6. how to run the project
+7. how to test WhatsApp buttons
+8. how to test Telegram lead form
+9. which files correspond to which pages
+10. any remaining limitations
+
+==================================================
+25. IMPORTANT IMPLEMENTATION NOTES
+==================================================
+
+Do not hardcode secrets in code.
+
+Use these Replit Secrets names exactly:
+- TELEGRAM_BOT_TOKEN
+- TELEGRAM_CHAT_ID
+
+Use the provided logo.
+Use info@ecolefamily.cz as default visible contact email unless configured otherwise.
+
+Build a clean, working, complete project.
+Do not leave placeholders like “TODO”.
+Do not provide pseudo-code.
+Create all files fully.

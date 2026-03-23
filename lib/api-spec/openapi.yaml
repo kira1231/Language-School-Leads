@@ -9,8 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
-  - name: contact
-    description: Contact form submissions
+  - name: leads
+    description: Lead form submissions
 paths:
   /healthz:
     get:
@@ -25,25 +25,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
-  /contact:
+  /lead:
     post:
-      operationId: submitContact
-      tags: [contact]
-      summary: Submit contact form
-      description: Sends a contact form lead
+      operationId: submitLead
+      tags: [leads]
+      summary: Submit lead form
+      description: Submits lead to Telegram and saves to DB
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContactRequest"
+              $ref: "#/components/schemas/LeadRequest"
       responses:
         "200":
-          description: Contact form submitted successfully
+          description: Lead submitted successfully
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ContactResponse"
+                $ref: "#/components/schemas/LeadResponse"
         "400":
           description: Invalid request
           content:
@@ -65,27 +65,27 @@ components:
           type: string
       required:
         - status
-    ContactRequest:
+    LeadRequest:
       type: object
       properties:
         name:
           type: string
           minLength: 1
-        email:
+        contact:
           type: string
-          format: email
-        phone:
-          type: string
+          minLength: 1
         language:
           type: string
-          enum: [french, spanish, english, other]
-        message:
+        page:
+          type: string
+        pageUrl:
           type: string
       required:
         - name
-        - email
+        - contact
         - language
-    ContactResponse:
+        - page
+    LeadResponse:
       type: object
       properties:
         success:

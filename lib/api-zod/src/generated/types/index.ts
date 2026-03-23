@@ -6,8 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export * from "./contactRequest";
-export * from "./contactRequestLanguage";
-export * from "./contactResponse";
 export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./leadRequest";
+export * from "./leadResponse";

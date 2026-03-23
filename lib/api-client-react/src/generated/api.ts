@@ -17,10 +17,10 @@ import type {
 } from "@tanstack/react-query";
 
 import type {
-  ContactRequest,
-  ContactResponse,
   ErrorResponse,
   HealthStatus,
+  LeadRequest,
+  LeadResponse,
 } from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
@@ -109,43 +109,43 @@ export function useHealthCheck<
 }
 
 /**
- * Sends a contact form lead
- * @summary Submit contact form
+ * Submits lead to Telegram and saves to DB
+ * @summary Submit lead form
  */
-export const getSubmitContactUrl = () => {
-  return `/api/contact`;
+export const getSubmitLeadUrl = () => {
+  return `/api/lead`;
 };
 
-export const submitContact = async (
-  contactRequest: ContactRequest,
+export const submitLead = async (
+  leadRequest: LeadRequest,
   options?: RequestInit,
-): Promise<ContactResponse> => {
-  return customFetch<ContactResponse>(getSubmitContactUrl(), {
+): Promise<LeadResponse> => {
+  return customFetch<LeadResponse>(getSubmitLeadUrl(), {
     ...options,
     method: "POST",
     headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(contactRequest),
+    body: JSON.stringify(leadRequest),
   });
 };
 
-export const getSubmitContactMutationOptions = <
+export const getSubmitLeadMutationOptions = <
   TError = ErrorType<ErrorResponse>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof submitContact>>,
+    Awaited<ReturnType<typeof submitLead>>,
     TError,
-    { data: BodyType<ContactRequest> },
+    { data: BodyType<LeadRequest> },
     TContext
   >;
   request?: SecondParameter<typeof customFetch>;
 }): UseMutationOptions<
-  Awaited<ReturnType<typeof submitContact>>,
+  Awaited<ReturnType<typeof submitLead>>,
   TError,
-  { data: BodyType<ContactRequest> },
+  { data: BodyType<LeadRequest> },
   TContext
 > => {
-  const mutationKey = ["submitContact"];
+  const mutationKey = ["submitLead"];
   const { mutation: mutationOptions, request: requestOptions } = options
     ? options.mutation &&
       "mutationKey" in options.mutation &&
@@ -155,42 +155,42 @@ export const getSubmitContactMutationOptions = <
     : { mutation: { mutationKey }, request: undefined };
 
   const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof submitContact>>,
-    { data: BodyType<ContactRequest> }
+    Awaited<ReturnType<typeof submitLead>>,
+    { data: BodyType<LeadRequest> }
   > = (props) => {
     const { data } = props ?? {};
 
-    return submitContact(data, requestOptions);
+    return submitLead(data, requestOptions);
   };
 
   return { mutationFn, ...mutationOptions };
 };
 
-export type SubmitContactMutationResult = NonNullable<
-  Awaited<ReturnType<typeof submitContact>>
+export type SubmitLeadMutationResult = NonNullable<
+  Awaited<ReturnType<typeof submitLead>>
 >;
-export type SubmitContactMutationBody = BodyType<ContactRequest>;
-export type SubmitContactMutationError = ErrorType<ErrorResponse>;
+export type SubmitLeadMutationBody = BodyType<LeadRequest>;
+export type SubmitLeadMutationError = ErrorType<ErrorResponse>;
 
 /**
- * @summary Submit contact form
+ * @summary Submit lead form
  */
-export const useSubmitContact = <
+export const useSubmitLead = <
   TError = ErrorType<ErrorResponse>,
   TContext = unknown,
 >(options?: {
   mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof submitContact>>,
+    Awaited<ReturnType<typeof submitLead>>,
     TError,
-    { data: BodyType<ContactRequest> },
+    { data: BodyType<LeadRequest> },
     TContext
   >;
   request?: SecondParameter<typeof customFetch>;
 }): UseMutationResult<
-  Awaited<ReturnType<typeof submitContact>>,
+  Awaited<ReturnType<typeof submitLead>>,
   TError,
-  { data: BodyType<ContactRequest> },
+  { data: BodyType<LeadRequest> },
   TContext
 > => {
-  return useMutation(getSubmitContactMutationOptions(options));
+  return useMutation(getSubmitLeadMutationOptions(options));
 };

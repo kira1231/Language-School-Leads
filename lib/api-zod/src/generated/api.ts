@@ -16,19 +16,19 @@ export const HealthCheckResponse = zod.object({
 });
 
 /**
- * Sends a contact form lead
- * @summary Submit contact form
+ * Submits lead to Telegram and saves to DB
+ * @summary Submit lead form
  */
 
-export const SubmitContactBody = zod.object({
+export const SubmitLeadBody = zod.object({
   name: zod.string().min(1),
-  email: zod.string().email(),
-  phone: zod.string().optional(),
-  language: zod.enum(["french", "spanish", "english", "other"]),
-  message: zod.string().optional(),
+  contact: zod.string().min(1),
+  language: zod.string(),
+  page: zod.string(),
+  pageUrl: zod.string().optional(),
 });
 
-export const SubmitContactResponse = zod.object({
+export const SubmitLeadResponse = zod.object({
   success: zod.boolean(),
   message: zod.string(),
 });
