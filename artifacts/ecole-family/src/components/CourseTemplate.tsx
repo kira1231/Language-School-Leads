@@ -2,11 +2,12 @@ import { Link } from "wouter";
 import { getWhatsAppLink } from "@/config";
 import LeadForm from "./LeadForm";
 import PricingBlock from "./PricingBlock";
-import TestimonialCard, { TESTIMONIALS } from "./TestimonialCard";
+import TestimonialCard, { TESTIMONIALS, LANG_TESTIMONIALS } from "./TestimonialCard";
 import FaqAccordion, { COMMON_FAQS } from "./FaqAccordion";
 import LanguageQuiz, { QUIZ_DATA } from "./LanguageQuiz";
 import { LanguageTeachersSection, LANG_TEACHERS } from "./LanguageTeachers";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { WHO_FOR_DATA, BENEFITS_DATA } from "@/data/langData";
+import { Clock, MessageSquare, Mic2, Gauge, User } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { motion } from "framer-motion";
 
@@ -19,17 +20,65 @@ interface CourseTemplateProps {
   metaDesc: string;
   h1: string;
   intro: string;
-  whoForItems: string[];
-  whyItems?: string;
-  testimonialIndices: number[];
 }
 
 const LANGUAGES = [
-  { id: "anglictina", label: "Angličtina", flag: "🇬🇧" },
+  { id: "anglictina",    label: "Angličtina",   flag: "🇬🇧" },
   { id: "francouzstina", label: "Francouzština", flag: "🇫🇷" },
-  { id: "spanelstina", label: "Španělština", flag: "🇪🇸" },
-  { id: "nemcina", label: "Němčina", flag: "🇩🇪" },
-  { id: "italstina", label: "Italština", flag: "🇮🇹" },
+  { id: "spanelstina",   label: "Španělština",  flag: "🇪🇸" },
+  { id: "nemcina",       label: "Němčina",      flag: "🇩🇪" },
+  { id: "italstina",     label: "Italština",    flag: "🇮🇹" },
+];
+
+const ADVANTAGES = [
+  {
+    icon: User,
+    title: "Výuka 1 na 1",
+    desc: "Lektor se věnuje výhradně vám. Žádné čekání na řadu, žádné přizpůsobování skupině.",
+  },
+  {
+    icon: Clock,
+    title: "Flexibilní rozvrh",
+    desc: "Rezervujete hodiny podle sebe — ráno, večer, přes oběd, i o víkendu.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Podpora mezi lekcemi",
+    desc: "Máte otázku? Napište lektorovi. Odpovíme dřív, než stihnete zavřít prohlížeč.",
+  },
+  {
+    icon: Mic2,
+    title: "Zaměření na mluvení",
+    desc: "Každá lekce je konverzace, ne přednáška. Mluvíte vy, lektor vás opravuje a vede.",
+  },
+  {
+    icon: Gauge,
+    title: "Vlastní tempo",
+    desc: "Příliš rychle nebo příliš pomalu? Tempo nastavujeme přesně tak, jak potřebujete.",
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Ozveme se do 24 hodin",
+    desc: "Hned po odeslání žádosti vám napíšeme nebo zavoláme — žádné čekání na odpověď týden.",
+  },
+  {
+    step: "02",
+    title: "Domluvíme termín a lektora",
+    desc: "Vyberete čas, který vám sedí, a přiřadíme vám lektora, který se hodí přesně na váš cíl.",
+  },
+  {
+    step: "03",
+    title: "Proběhne zkušební lekce",
+    desc: "60 minut věnovaných výhradně vám. Zjistíme, kde jste, co potřebujete, a jak postupovat.",
+  },
+  {
+    step: "04",
+    title: "Navrhneme další postup",
+    desc: "Po lekci dostanete konkrétní plán, jak dál — bez závazku, bez nátlaku.",
+  },
 ];
 
 export default function CourseTemplate({
@@ -41,17 +90,18 @@ export default function CourseTemplate({
   metaDesc,
   h1,
   intro,
-  whoForItems,
-  whyItems,
-  testimonialIndices
 }: CourseTemplateProps) {
   useSEO({ title, description: metaDesc });
 
-  const pageTestimonials = testimonialIndices.map(idx => TESTIMONIALS[idx]);
+  const whoFor = WHO_FOR_DATA[pageId] ?? [];
+  const benefitsText = BENEFITS_DATA[pageId] ?? "";
+  const testimonialIndices = LANG_TESTIMONIALS[pageId] ?? [];
+  const pageTestimonials = testimonialIndices.map(idx => TESTIMONIALS[idx]).filter(Boolean);
 
   return (
     <div className="min-h-screen bg-background pt-24">
-      {/* HERO */}
+
+      {/* ── HERO ── */}
       <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -67,18 +117,16 @@ export default function CourseTemplate({
               {intro}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a 
-                href={getWhatsAppLink(whatsappMessage)} 
-                target="_blank" 
+              <a
+                href={getWhatsAppLink(whatsappMessage)}
+                target="_blank"
                 rel="noopener"
                 className="pill-button-whatsapp w-full sm:w-auto text-lg"
+                data-cta="hero-whatsapp"
               >
                 Rezervovat zkušební lekci
               </a>
-              <a 
-                href="#formular" 
-                className="pill-button-outline w-full sm:w-auto text-lg"
-              >
+              <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg">
                 Mám dotaz
               </a>
             </div>
@@ -86,71 +134,207 @@ export default function CourseTemplate({
         </div>
       </section>
 
-      {/* WHO IT'S FOR & WHY */}
+      {/* ── PRO KOHO (WHO IT'S FOR) ── */}
       <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-8">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">Pro koho je {lang} vhodná?</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {whoForItems.map((item, i) => (
-                    <div key={i} className="flex items-center gap-3 p-4 bg-secondary rounded-2xl">
-                      <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
-                      <span className="font-medium text-foreground">{item}</span>
-                    </div>
-                  ))}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} className="text-center mb-14"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Pro koho jsou kurzy {langGenitive} online vhodné?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Tyhle lekce jsou jako stvořené pro vás, pokud…
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {whoFor.map((seg, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="flex gap-4 p-6 bg-secondary rounded-3xl hover:bg-primary/5 hover:border-primary/20 border border-transparent transition-all duration-300"
+              >
+                <div className="text-3xl shrink-0 mt-0.5">{seg.icon}</div>
+                <div>
+                  <h3 className="font-bold text-foreground mb-1 text-base">{seg.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{seg.desc}</p>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="glass-panel p-8 md:p-10 rounded-3xl bg-gradient-to-br from-white to-secondary/50">
-              <h2 className="text-3xl font-bold mb-6">Proč u nás uspějete?</h2>
-              <p className="text-lg text-foreground/80 leading-relaxed mb-8">
-                {whyItems || `${lang} se naučí mluvením, ne čtením pouček. Ve skupině mluvíte zlomky času a lektor nemá kapacitu opravovat jen vaše chyby. U nás mluvíte celých 60 minut a pozornost patří jen vám.`}
-              </p>
-              <ul className="space-y-4 font-medium text-foreground/90">
-                <li className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">1</div>
-                  Mluvíte od první lekce
-                </li>
-                <li className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">2</div>
-                  Žádné učebnice, jen praxe
-                </li>
-                <li className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">3</div>
-                  Tempo přesně podle vás
-                </li>
+      {/* ── WHY 1-ON-1 ── */}
+      <section className="py-24 bg-gradient-to-br from-primary/5 via-white to-secondary/30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Proč individuální lekce fungují?</h2>
+              <p className="text-lg text-foreground/80 leading-relaxed mb-8">{benefitsText}</p>
+              <ul className="space-y-4">
+                {["Mluvíte od první lekce", "Žádné učebnice — jen praxe", "Tempo přesně podle vás"].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 font-medium">
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold shrink-0">
+                      {i + 1}
+                    </div>
+                    {item}
+                  </li>
+                ))}
               </ul>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="glass-panel p-8 rounded-3xl"
+            >
+              <div className="text-center mb-6">
+                <div className="text-5xl font-extrabold text-primary mb-1">94 %</div>
+                <p className="text-muted-foreground font-medium">studentů doporučuje naše kurzy</p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  ["60 min", "výhradně pro vás"],
+                  ["1:1", "lektor × student"],
+                  ["24 hod", "reakce na poptávku"],
+                  ["490 Kč", "první lekce"],
+                ].map(([val, label], i) => (
+                  <div key={i} className="bg-white rounded-2xl p-4 text-center shadow-sm">
+                    <div className="text-2xl font-extrabold text-primary">{val}</div>
+                    <div className="text-xs text-muted-foreground mt-1">{label}</div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* LANGUAGE TEACHERS */}
+      {/* ── TEACHERS ── */}
       {LANG_TEACHERS[pageId] && (
         <LanguageTeachersSection teachers={LANG_TEACHERS[pageId]} />
       )}
 
-      {/* PRICING */}
+      {/* ── NAŠE VÝHODY ── */}
+      <section className="py-24 bg-secondary">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} className="text-center mb-14"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Naše výhody</h2>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+              Pět věcí, díky kterým výuka u nás funguje jinak než jinde.
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ADVANTAGES.map(({ icon: Icon, title, desc }, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="bg-white rounded-3xl p-7 shadow-card hover:shadow-hover transition-all duration-300 flex gap-5"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground mb-2">{title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PRICING ── */}
       <PricingBlock />
 
-      {/* TESTIMONIALS */}
+      {/* ── JAK TO FUNGUJE ── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} className="text-center mb-14"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Jak to funguje po odeslání žádosti?</h2>
+            <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+              Jednoduché, transparentní, bez závazku.
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOW_IT_WORKS.map(({ step, title, desc }, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="flex gap-5 p-6 rounded-3xl border border-border/60 hover:border-primary/30 hover:bg-secondary/40 transition-all duration-300"
+              >
+                <div className="text-4xl font-extrabold text-primary/20 leading-none shrink-0 w-12 text-center">
+                  {step}
+                </div>
+                <div>
+                  <h3 className="font-bold text-foreground mb-2 text-lg">{title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <a
+              href={getWhatsAppLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              className="pill-button-whatsapp inline-flex text-lg"
+              data-cta="how-it-works-whatsapp"
+            >
+              Chci zkušební lekci
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ── */}
       {pageTestimonials.length > 0 && (
         <section className="py-24 bg-secondary">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">Zkušenosti našich studentů</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} className="text-center mb-14"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Co říkají naši studenti</h2>
+              <p className="text-lg text-muted-foreground">Skuteční lidé, skutečné výsledky.</p>
+            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {pageTestimonials.map((t, i) => (
-                <TestimonialCard key={i} testimonial={t} />
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                >
+                  <TestimonialCard testimonial={t} />
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* LANGUAGE QUIZ */}
+      {/* ── LANGUAGE QUIZ ── */}
       {QUIZ_DATA[pageId as keyof typeof QUIZ_DATA] && (
         <LanguageQuiz
           lang={QUIZ_DATA[pageId as keyof typeof QUIZ_DATA].lang}
@@ -160,7 +344,7 @@ export default function CourseTemplate({
         />
       )}
 
-      {/* FAQ & FORM */}
+      {/* ── FAQ & FORM ── */}
       <section className="py-24 bg-white" id="formular">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -179,14 +363,14 @@ export default function CourseTemplate({
         </div>
       </section>
 
-      {/* OTHER LANGUAGES */}
+      {/* ── OTHER LANGUAGES ── */}
       <section className="py-16 bg-background border-t border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h3 className="text-2xl font-bold mb-8">Zajímají vás i jiné jazyky?</h3>
           <div className="flex flex-wrap justify-center gap-4">
             {LANGUAGES.filter(l => l.id !== pageId).map(l => (
-              <Link 
-                key={l.id} 
+              <Link
+                key={l.id}
                 href={`/${l.id}`}
                 className="px-6 py-3 rounded-xl border border-border hover:border-primary hover:bg-secondary transition-all font-medium flex items-center gap-2 text-foreground"
               >

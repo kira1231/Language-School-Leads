@@ -42,7 +42,7 @@ export default function Navbar() {
             <img 
               src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
               alt="Écôle Family" 
-              className="h-14 w-auto object-contain" 
+              className="h-16 w-auto object-contain" 
             />
           </Link>
 

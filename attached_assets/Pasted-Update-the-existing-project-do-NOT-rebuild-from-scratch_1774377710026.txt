@@ -1,0 +1,150 @@
+Update the existing project, do NOT rebuild from scratch.
+
+IMPORTANT:
+Keep everything working:
+- Telegram form
+- WhatsApp buttons
+- page structure
+- SEO logic
+
+The goal:
+Language pages (English, French, Spanish, German, Italian) must be as strong and conversion-focused as the homepage.
+
+==================================================
+1. ADD MISSING CONVERSION BLOCKS TO LANGUAGE PAGES
+==================================================
+
+Each language page must include key blocks from homepage (adapted, not copied):
+
+A. BENEFITS BLOCK (WHY 1-ON-1 WORKS)
+- Add a section explaining why individual lessons are effective
+- Do NOT reuse the exact same text from homepage
+- Rewrite specifically for each language
+- Make it feel natural and relevant
+
+==================================================
+2. REWRITE "FOR WHO" SECTION (VERY IMPORTANT)
+==================================================
+
+Current section is weak and generic.
+
+Replace it with a strong section:
+
+Heading must include SEO keyword.
+
+Examples:
+- "Pro koho jsou kurzy angličtiny online vhodné"
+- "Pro koho jsou kurzy francouzštiny online vhodné"
+
+BUT content should feel like:
+"These lessons are perfect for you if..."
+
+Inside create 4–6 segments like:
+
+- práce a kariéra (job, interviews, promotion)
+- cestování (travel, confidence abroad)
+- stěhování do zahraničí (relocation)
+- každodenní komunikace
+- zkoušky (DELF, IELTS, etc. where relevant)
+- návrat k jazyku po pauze
+
+IMPORTANT:
+- Make text specific and relatable
+- Avoid generic phrases
+- Make the reader recognize themselves
+
+==================================================
+3. ADD “WHAT HAPPENS NEXT” BLOCK
+==================================================
+
+Add a new section explaining what happens after the user submits a request.
+
+Heading example:
+"Jak to funguje po odeslání žádosti"
+
+Steps:
+1. Ozveme se vám
+2. Domluvíme termín
+3. Proběhne zkušební lekce
+4. Navrhneme další postup
+
+Make it simple and reassuring.
+
+==================================================
+4. IMPROVE BENEFITS SECTION
+==================================================
+
+Add a strong “Naše výhody” block on each language page:
+
+Include:
+- 1 na 1 výuka
+- flexibilní rozvrh
+- podpora v chatu
+- zaměření na mluvení
+- vlastní tempo
+
+Make text more persuasive, not just a list.
+
+==================================================
+5. TESTIMONIALS UPGRADE
+==================================================
+
+Currently too few testimonials.
+
+Tasks:
+- Increase to at least 6 testimonials per language page
+- Use same visual style as homepage (cards, layout)
+- Make them varied:
+  - short
+  - longer
+  - emotional
+  - practical/business
+- Different use cases:
+  - job
+  - relocation
+  - travel
+  - confidence speaking
+
+IMPORTANT:
+- Do NOT duplicate texts
+- Do NOT make them sound identical
+
+==================================================
+6. VISUAL CONSISTENCY
+==================================================
+
+- Ensure all new sections match homepage design
+- Same spacing, typography, card style
+- No broken layout on mobile
+
+==================================================
+7. LOGO FIX
+==================================================
+
+The logo is still too small.
+
+Tasks:
+- Increase logo size in header again (slightly more than current)
+- Ensure it is clearly visible but still balanced
+- Keep proportions correct
+
+==================================================
+8. FINAL CHECK
+==================================================
+
+After all updates:
+
+1. Confirm:
+- each language page now has full structure
+- sections are not duplicated blindly
+- text is natural Czech
+
+2. Test:
+- mobile layout
+- CTA visibility
+- form still works
+- WhatsApp still works
+
+3. Tell me:
+- which files were updated
+- what sections were added

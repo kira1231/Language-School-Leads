@@ -12,13 +12,6 @@ export default function French() {
       metaDesc="Online kurzy francouzštiny 1 na 1. Individuální přístup, flexibilní rozvrh. Zkušební lekce 490 Kč."
       h1="Kurzy francouzštiny online – individuální lekce francouzštiny"
       intro="Francouzština je jazyk kultury, Paříže a kariéry. Ať už se chystáte na výlet nebo chcete studovat ve Francii, začněte správně s našimi individuálními lekcemi zaměřenými na konverzaci."
-      whoForItems={[
-        "Výlet do Paříže a Francie",
-        "Kariéra v mezinárodní firmě",
-        "Filmy, literatura a kultura",
-        "Splnění životního snu"
-      ]}
-      testimonialIndices={[0, 4, 3]}
     />
   );
 }

@@ -12,13 +12,6 @@ export default function German() {
       metaDesc="Online kurzy němčiny 1 na 1. Němčina pro práci, relokaci i každodenní komunikaci. Zkušební lekce 490 Kč."
       h1="Kurzy němčiny online – individuální lekce němčiny"
       intro="Němčina má pověst složitého jazyka plného pravidel. S dobrým lektorem, který vám vysvětlí logiku gramatiky, je ale zvládnutelná mnohem rychleji, než čekáte."
-      whoForItems={[
-        "Práce v Německu a Rakousku",
-        "Relokace s rodinou",
-        "Byznys a obchod",
-        "Základy domluvy"
-      ]}
-      testimonialIndices={[2, 1, 4]}
     />
   );
 }
