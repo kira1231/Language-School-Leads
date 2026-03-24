@@ -44,7 +44,7 @@ export default function Navbar() {
             <img
               src={`${import.meta.env.BASE_URL}images/ecole-family-logo-new.png`}
               alt="Écôle Family"
-              className="h-20 w-auto object-contain"
+              className="h-14 w-auto object-contain"
               style={{ mixBlendMode: "multiply" }}
             />
           </Link>
