@@ -108,7 +108,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Zaměřuje se na konverzaci a francouzskou kulturu. Pomůže vám mluvit přirozeně a sebevědomě.",
     },
     {
-      photo: U("photo-1500648767791-00dcc994a43e"),
+      photo: "images/teacher-katerina-markova.png",
       name: "Kateřina Marková",
       spec: "Francouzština pro začátečníky",
       langs: "Lektorka (CZ)",
