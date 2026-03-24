@@ -42,7 +42,7 @@ export default function Navbar() {
             <img 
               src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
               alt="Écôle Family" 
-              className="h-16 w-auto object-contain" 
+              className="h-32 w-auto object-contain" 
             />
           </Link>
 
@@ -93,7 +93,7 @@ export default function Navbar() {
           <img 
             src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
             alt="Écôle Family" 
-            className="h-12 w-auto object-contain" 
+            className="h-24 w-auto object-contain" 
           />
         </div>
         <nav className="flex flex-col gap-4 mb-10">

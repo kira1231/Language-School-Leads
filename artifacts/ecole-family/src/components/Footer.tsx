@@ -12,7 +12,7 @@ export default function Footer() {
             <img 
               src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
               alt="Écôle Family" 
-              className="h-16 w-auto object-contain mb-6"
+              className="h-32 w-auto object-contain mb-6"
               style={{ filter: "brightness(0) invert(1)" }}
             />
             <p className="text-white/60 text-lg leading-relaxed max-w-md">
