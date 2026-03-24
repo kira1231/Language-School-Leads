@@ -131,7 +131,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Učí španělštinu pro cestování a každodenní situace. Lekce jsou lehké a zaměřené na mluvení.",
     },
     {
-      photo: U("photo-1544005313-94ddf0286df2"),
+      photo: U("photo-1500648767791-00dcc994a43e"),
       name: "Carlos García",
       spec: "Plynulost & přirozená komunikace",
       langs: "Rodilý mluvčí (ES)",
