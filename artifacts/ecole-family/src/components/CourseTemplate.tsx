@@ -21,14 +21,6 @@ interface CourseTemplateProps {
   h1: string;
   intro: string;
 }
-const LANG_FLAGS: Record<string, string> = {
-  anglictina:    "🇬🇧",
-  francouzstina: "🇫🇷",
-  spanelstina:   "🇪🇸",
-  nemcina:       "🇩🇪",
-  italstina:     "🇮🇹",
-};
-
 const LANGUAGES = [
   { id: "anglictina",    label: "Angličtina",   flag: "🇬🇧" },
   { id: "francouzstina", label: "Francouzština", flag: "🇫🇷" },
@@ -111,16 +103,6 @@ export default function CourseTemplate({
       {/* ── HERO ── */}
       <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
-        {/* Decorative flag */}
-        {LANG_FLAGS[pageId] && (
-          <div
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[140px] lg:text-[200px] pointer-events-none select-none hidden sm:block"
-            style={{ opacity: 0.06, filter: "saturate(0.6)" }}
-            aria-hidden="true"
-          >
-            {LANG_FLAGS[pageId]}
-          </div>
-        )}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border shadow-sm mb-6 text-sm font-semibold text-primary">
