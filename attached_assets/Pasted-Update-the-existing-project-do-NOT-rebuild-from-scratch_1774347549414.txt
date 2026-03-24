@@ -1,0 +1,165 @@
+Update the existing project, do NOT rebuild from scratch.
+
+IMPORTANT:
+Keep all existing functionality working:
+- Telegram lead form
+- WhatsApp buttons
+- page structure
+- SEO content
+
+Only apply the following improvements.
+
+==================================================
+1. LOGO + BRAND COLORS
+==================================================
+
+I uploaded a new logo file.
+
+Tasks:
+1. Replace all current logos with my uploaded logo.
+2. Use the logo file in:
+   - header
+   - footer
+3. Extract the color palette from the logo and apply it consistently across the website:
+   - primary color
+   - gradients
+   - buttons
+   - accents
+
+IMPORTANT:
+Do not invent new colors.
+Base the design on the logo colors.
+
+==================================================
+2. DESIGN REFERENCE
+==================================================
+
+Use this website as a design reference:
+[PASTE MY WEBSITE LINK HERE]
+
+Goal:
+- match the style and feeling (layout, spacing, colors, UI style)
+- do NOT copy content
+- adapt it to this project
+
+Focus on:
+- cleaner layout
+- better spacing
+- more premium feel
+- consistent UI
+
+==================================================
+3. HERO + GENERAL STYLE IMPROVEMENT
+==================================================
+
+Improve overall visual quality:
+
+- make design more modern and premium
+- improve spacing and typography
+- make buttons more visually appealing
+- use softer gradients based on logo
+- ensure everything looks consistent
+
+==================================================
+4. TEACHERS BLOCK (VERY IMPORTANT)
+==================================================
+
+Current block "lektori" must be improved.
+
+Tasks:
+1. Generate a realistic photo for each teacher.
+2. Each teacher must:
+   - have a different face
+   - feel natural and not like stock photos
+   - match their description
+3. Add:
+   - name
+   - short description
+   - specialization
+
+Keep it believable and human.
+
+==================================================
+5. QUIZ REWORK (IMPORTANT)
+==================================================
+
+Current quiz on homepage is wrong.
+
+Tasks:
+
+1. REMOVE quiz completely from homepage.
+
+2. ADD a separate quiz to EACH language page:
+   - English page → English quiz
+   - French page → French quiz
+   - Spanish page → Spanish quiz
+   - German page → German quiz
+   - Italian page → Italian quiz
+
+3. Each quiz must:
+   - be language-specific
+   - have 3–5 questions
+   - be simple but engaging
+   - feel interactive
+
+4. Make quizzes more fun:
+   - optionally include:
+     - audio (play button)
+     - small animations
+     - emoji or visual hints
+     - maybe a GIF or fun element
+
+5. After quiz:
+   show CTA:
+   "Chcete zjistit svou skutečnou úroveň? Zarezervujte si zkušební lekci."
+
+==================================================
+6. FOOTER UPDATE
+==================================================
+
+- Replace logo in footer with my uploaded logo
+- Ensure footer matches new style
+
+==================================================
+7. CONSISTENCY CHECK
+==================================================
+
+After all changes:
+- ensure design is consistent across all pages
+- ensure colors match logo
+- ensure spacing and UI are consistent
+
+==================================================
+8. DO NOT BREAK FUNCTIONALITY
+==================================================
+
+IMPORTANT:
+Do NOT break:
+- Telegram form submission
+- WhatsApp links
+- page routing
+- form validation
+
+==================================================
+9. AFTER IMPLEMENTATION
+==================================================
+
+After making changes:
+
+1. Tell me:
+   - which files were updated
+   - where the logo is used
+   - where colors are defined
+
+2. Confirm:
+   - Telegram form still works
+   - WhatsApp buttons still work
+   - quizzes work on each page
+
+3. Test:
+   - one form submission
+   - one WhatsApp click
+   - one quiz interaction
+   - mobile layout
+
+Do NOT say "done" without testing.
