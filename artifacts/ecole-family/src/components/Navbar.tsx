@@ -42,9 +42,10 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0 z-50">
             <img
-              src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`}
+              src={`${import.meta.env.BASE_URL}images/ecole-family-logo-new.png`}
               alt="Écôle Family"
               className="h-20 w-auto object-contain"
+              style={{ mixBlendMode: "multiply" }}
             />
           </Link>
 
@@ -94,9 +95,10 @@ export default function Navbar() {
       >
         <div className="flex items-center mb-8">
           <img
-            src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`}
+            src={`${import.meta.env.BASE_URL}images/ecole-family-logo-new.png`}
             alt="Écôle Family"
             className="h-16 w-auto object-contain"
+            style={{ mixBlendMode: "multiply" }}
           />
         </div>
         <nav className="flex flex-col gap-4 mb-10">
