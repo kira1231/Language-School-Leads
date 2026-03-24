@@ -209,7 +209,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   italstina: [
     {
-      photo: U("photo-1502685104226-ee32379fefbe"),
+      photo: "images/teacher-eva-svobodova.png",
       name: "Eva Svobodová",
       spec: "Cestování & radost z jazyka",
       langs: "Lektorka (CZ)",
