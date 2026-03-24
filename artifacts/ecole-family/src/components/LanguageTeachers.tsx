@@ -101,7 +101,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Pomáhá studentům zvládnout každodenní komunikaci ve francouzštině. Ideální pro cestování i život ve Francii.",
     },
     {
-      photo: U("photo-1531123897727-8f129e1688ce"),
+      photo: "images/teacher-pierre-dubois.png",
       name: "Pierre Dubois",
       spec: "Konverzace & francouzská kultura",
       langs: "Rodilý mluvčí (FR)",
