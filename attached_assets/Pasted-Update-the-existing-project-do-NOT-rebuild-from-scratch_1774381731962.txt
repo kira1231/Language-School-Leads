@@ -1,0 +1,113 @@
+Update the existing project, do NOT rebuild from scratch.
+
+IMPORTANT:
+Keep all existing functionality working:
+- layout
+- styling
+- responsiveness
+
+Only update teachers content.
+
+==================================================
+TEACHERS UPDATE
+==================================================
+
+Replace ALL teachers on ALL language pages with the following ones.
+
+Each language page must have exactly 4 teachers.
+
+Do NOT reuse old teachers.
+Do NOT generate new ones.
+Use exactly the names and texts below.
+
+Keep the current design and cards — only replace content.
+
+==================================================
+ENGLISH
+==================================================
+
+Anna Nováková (CZ)  
+Pomáhá studentům mluvit přirozeně v každodenních situacích. Zaměřuje se na praktickou komunikaci a jistotu při mluvení.
+
+Michael Brown (UK)  
+Specialista na business English a pracovní komunikaci. Pomůže vám připravit se na pohovory i práci v mezinárodním prostředí.
+
+Olha Ivanenko (UA)  
+Vysvětluje gramatiku jednoduše a srozumitelně. Ideální pro návrat k angličtině po delší pauze.
+
+Tomáš Král (CZ)  
+Zaměřuje se na konverzaci a odbourání strachu z mluvení. Lekce jsou praktické a přátelské.
+
+==================================================
+FRENCH
+==================================================
+
+Lucie Martinová (CZ)  
+Pomáhá studentům zvládnout každodenní komunikaci ve francouzštině. Ideální pro cestování i život ve Francii.
+
+Pierre Dubois (FR)  
+Zaměřuje se na konverzaci a francouzskou kulturu. Pomůže vám mluvit přirozeně a sebevědomě.
+
+Iryna Bondarenko (UA)  
+Pomáhá připravit se na stěhování do frankofonního prostředí a běžnou komunikaci.
+
+Jan Černý (CZ)  
+Vysvětluje jazyk logicky a srozumitelně. Skvělý pro začátečníky i mírně pokročilé.
+
+==================================================
+SPANISH
+==================================================
+
+Martina Veselá (CZ)  
+Učí španělštinu pro cestování a každodenní situace. Lekce jsou lehké a zaměřené na mluvení.
+
+Carlos García (ES)  
+Pomáhá studentům rozvíjet plynulost a přirozenou komunikaci. Zaměřuje se na praktický jazyk.
+
+Yulia Koval (UA)  
+Vysvětluje jazyk jednoduše a přehledně. Ideální pro začátečníky.
+
+Petr Dvořák (CZ)  
+Pomáhá studentům získat jistotu při mluvení. Lekce jsou dynamické a praktické.
+
+==================================================
+GERMAN
+==================================================
+
+Veronika Novotná (CZ)  
+Specialistka na němčinu pro práci a život v Německu. Pomůže vám pochopit strukturu jazyka.
+
+Hans Müller (DE)  
+Zaměřuje se na komunikaci v pracovním prostředí a reálné situace.
+
+Oleksandr Boyko (UA)  
+Vysvětluje gramatiku systematicky a jasně. Ideální pro pevné základy.
+
+Jakub Procházka (CZ)  
+Pomáhá studentům rozmluvit se a získat jistotu při komunikaci.
+
+==================================================
+ITALIAN
+==================================================
+
+Eva Svobodová (CZ)  
+Učí italštinu pro cestování a radost. Lekce jsou přirozené a zaměřené na mluvení.
+
+Marco Rossi (IT)  
+Pomáhá studentům mluvit plynule a sebevědomě v běžných situacích.
+
+Anastasiia Melnyk (UA)  
+Vysvětluje jazyk jednoduše a přehledně. Ideální pro začátečníky.
+
+Lukáš Beneš (CZ)  
+Zaměřuje se na konverzaci a praktické použití jazyka.
+
+==================================================
+RULES
+==================================================
+
+- Keep design unchanged
+- Only replace text content
+- Ensure each page has 4 teachers
+- Ensure no duplicates
+- Keep everything responsive
