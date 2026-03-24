@@ -35,7 +35,7 @@ export function LanguageTeachersSection({ teachers }: LanguageTeachersProps) {
             >
               <div className="shrink-0">
                 <img
-                  src={`${import.meta.env.BASE_URL}${t.photo}`}
+                  src={t.photo.startsWith("http") ? t.photo : `${import.meta.env.BASE_URL}${t.photo}`}
                   alt={t.name}
                   className="w-20 h-20 rounded-2xl object-cover shadow-md"
                 />
@@ -59,31 +59,33 @@ export function LanguageTeachersSection({ teachers }: LanguageTeachersProps) {
   );
 }
 
+const U = (id: string) => `https://images.unsplash.com/${id}?w=400&h=400&fit=crop&crop=face`;
+
 export const LANG_TEACHERS: Record<string, Teacher[]> = {
   anglictina: [
     {
-      photo: "images/teacher-en-sophie.png",
+      photo: U("photo-1507003211169-0a1dd7228f2d"),
       name: "Anna Nováková",
       spec: "Každodenní komunikace",
       langs: "Lektorka (CZ)",
       quote: "Pomáhá studentům mluvit přirozeně v každodenních situacích. Zaměřuje se na praktickou komunikaci a jistotu při mluvení.",
     },
     {
-      photo: "images/teacher-en-james.png",
+      photo: U("photo-1527980965255-d3b416303d12"),
       name: "Michael Brown",
       spec: "Business English",
       langs: "Rodilý mluvčí (UK)",
       quote: "Specialista na business English a pracovní komunikaci. Pomůže vám připravit se na pohovory i práci v mezinárodním prostředí.",
     },
     {
-      photo: "images/teacher-karolina.png",
+      photo: U("photo-1529626455594-4ff0802cfb7e"),
       name: "Barbora Horáčková",
       spec: "Gramatika & návrat k angličtině",
       langs: "Lektorka (CZ)",
       quote: "Pomáhá studentům, kteří se vracejí k angličtině po delší pauze. Gramatiku vysvětluje jednoduše a srozumitelně.",
     },
     {
-      photo: "images/teacher-marek.png",
+      photo: U("photo-1517841905240-472988babdf9"),
       name: "Tomáš Král",
       spec: "Konverzace & odvaha mluvit",
       langs: "Lektor (CZ)",
@@ -92,28 +94,28 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   francouzstina: [
     {
-      photo: "images/teacher-fr-claire.png",
+      photo: U("photo-1494790108377-be9c29b29330"),
       name: "Lucie Martinová",
       spec: "Každodenní komunikace",
       langs: "Lektorka (CZ)",
       quote: "Pomáhá studentům zvládnout každodenní komunikaci ve francouzštině. Ideální pro cestování i život ve Francii.",
     },
     {
-      photo: "images/teacher-fr-antoine.png",
+      photo: U("photo-1531123897727-8f129e1688ce"),
       name: "Pierre Dubois",
       spec: "Konverzace & francouzská kultura",
       langs: "Rodilý mluvčí (FR)",
       quote: "Zaměřuje se na konverzaci a francouzskou kulturu. Pomůže vám mluvit přirozeně a sebevědomě.",
     },
     {
-      photo: "images/teacher-elena.png",
+      photo: U("photo-1500648767791-00dcc994a43e"),
       name: "Kateřina Marková",
       spec: "Francouzština pro začátečníky",
       langs: "Lektorka (CZ)",
       quote: "Skvělá volba pro ty, kteří začínají od nuly. Výuka je strukturovaná, přátelská a zaměřená na rychlé výsledky.",
     },
     {
-      photo: "images/teacher-marek.png",
+      photo: U("photo-1524504388940-b1c1722653e1"),
       name: "Jan Černý",
       spec: "Začátečníci & logika jazyka",
       langs: "Lektor (CZ)",
@@ -122,28 +124,28 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   spanelstina: [
     {
-      photo: "images/teacher-es-isabella.png",
+      photo: U("photo-1502767089025-6572583495b0"),
       name: "Martina Veselá",
       spec: "Cestování & každodenní situace",
       langs: "Lektorka (CZ)",
       quote: "Učí španělštinu pro cestování a každodenní situace. Lekce jsou lehké a zaměřené na mluvení.",
     },
     {
-      photo: "images/teacher-es-carlos.png",
+      photo: U("photo-1544005313-94ddf0286df2"),
       name: "Carlos García",
       spec: "Plynulost & přirozená komunikace",
       langs: "Rodilý mluvčí (ES)",
       quote: "Pomáhá studentům rozvíjet plynulost a přirozenou komunikaci. Zaměřuje se na praktický jazyk.",
     },
     {
-      photo: "images/teacher-elena.png",
+      photo: U("photo-1520813792240-56fc4a3765a7"),
       name: "Věra Procházková",
       spec: "Španělština pro začátečníky",
       langs: "Lektorka (CZ)",
       quote: "Ideální pro studenty, kteří chtějí získat pevné základy španělštiny. Vysvětluje jednoduše a přehledně.",
     },
     {
-      photo: "images/teacher-tomas.png",
+      photo: U("photo-1539571696357-5a69c17a67c6"),
       name: "Petr Dvořák",
       spec: "Jistota při mluvení",
       langs: "Lektor (CZ)",
@@ -152,28 +154,28 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   nemcina: [
     {
-      photo: "images/teacher-de-hannah.png",
+      photo: U("photo-1506794778202-cad84cf45f1d"),
       name: "Veronika Novotná",
       spec: "Němčina pro práci & život v DE",
       langs: "Lektorka (CZ)",
       quote: "Specialistka na němčinu pro práci a život v Německu. Pomůže vám pochopit strukturu jazyka.",
     },
     {
-      photo: "images/teacher-de-lukas.png",
+      photo: U("photo-1522075469751-3a6694fb2f61"),
       name: "Hans Müller",
       spec: "Pracovní komunikace",
       langs: "Rodilý mluvčí (DE)",
       quote: "Zaměřuje se na komunikaci v pracovním prostředí a reálné situace.",
     },
     {
-      photo: "images/teacher-marek.png",
+      photo: U("photo-1519345182560-3f2917c472ef"),
       name: "Jakub Procházka",
       spec: "Konverzace & jistota",
       langs: "Lektor (CZ)",
       quote: "Pomáhá studentům rozmluvit se a získat jistotu při komunikaci.",
     },
     {
-      photo: "images/teacher-tomas.png",
+      photo: U("photo-1508214751196-bcfd4ca60f91"),
       name: "František Šimánek",
       spec: "Gramatika & pevné základy",
       langs: "Lektor (CZ)",
@@ -182,28 +184,28 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   italstina: [
     {
-      photo: "images/teacher-it-giulia.png",
+      photo: U("photo-1502685104226-ee32379fefbe"),
       name: "Eva Svobodová",
       spec: "Cestování & radost z jazyka",
       langs: "Lektorka (CZ)",
       quote: "Učí italštinu pro cestování a radost. Lekce jsou přirozené a zaměřené na mluvení.",
     },
     {
-      photo: "images/teacher-it-marco.png",
+      photo: U("photo-1521119989659-a83eee488004"),
       name: "Marco Rossi",
       spec: "Plynulá komunikace",
       langs: "Rodilý mluvčí (IT)",
       quote: "Pomáhá studentům mluvit plynule a sebevědomě v běžných situacích.",
     },
     {
-      photo: "images/teacher-karolina.png",
+      photo: U("photo-1517365830460-955ce3ccd263"),
       name: "Lucie Fišerová",
       spec: "Italština pro začátečníky",
       langs: "Lektorka (CZ)",
       quote: "Pomáhá studentům zvládnout základy italštiny v přátelském prostředí. Ideální pro ty, kteří začínají od nuly.",
     },
     {
-      photo: "images/teacher-tomas.png",
+      photo: U("photo-1472099645785-5658abf4ff4e"),
       name: "Lukáš Beneš",
       spec: "Konverzace & praktické použití",
       langs: "Lektor (CZ)",
