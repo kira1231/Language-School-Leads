@@ -49,10 +49,6 @@ export function LanguageTeachersSection({ teachers }: LanguageTeachersProps) {
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  <span className="text-xs font-semibold px-2.5 py-1 bg-primary/10 text-primary rounded-full">{t.spec}</span>
-                  <span className="text-xs font-semibold px-2.5 py-1 bg-secondary text-secondary-foreground rounded-full">{t.langs}</span>
-                </div>
                 <p className="text-muted-foreground text-sm italic leading-relaxed">"{t.quote}"</p>
               </div>
             </motion.div>
