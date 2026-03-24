@@ -195,7 +195,7 @@ export default function LanguageQuiz({ lang, langEmoji, questions, whatsappMessa
                       Chcete zjistit svou skutečnou úroveň?
                     </p>
                     <p className="text-white/60">
-                      Zarezervujte si zkušební lekci — 60 minut, 490 Kč, žádné závazky.
+                      Zarezervujte si zkušební lekci — 55 minut, 490 Kč, žádné závazky.
                     </p>
                   </div>
 
@@ -233,31 +233,32 @@ export const QUIZ_DATA = {
     langEmoji: "🇬🇧",
     questions: [
       {
-        q: "Which sentence is correct?",
-        hint: "Přítomný čas průběhový",
-        opts: ["She is knowing the answer", "She knows the answer", "She know the answer", "She are knowing the answer"],
+        q: "What does 'appointment' mean?",
+        hint: "A1 – základní slovíčka",
+        opts: ["Zklamání", "Schůzka / termín", "Dopis", "Dopravní prostředek"],
         ans: 1,
-        explanation: "Know je stavové sloveso — nepoužíváme ho v průběhovém čase."
+        explanation: "Appointment = domluvená schůzka nebo lékařský termín. Běžné v každodenní angličtině."
       },
       {
-        q: "Choose the right word: 'She has worked here ___ 2019.'",
-        hint: "For vs. since",
+        q: "Choose the correct form: 'She ___ to work every day.'",
+        hint: "A2 – přítomný čas prostý, 3. osoba",
+        opts: ["go", "goes", "going", "is go"],
+        ans: 1,
+        explanation: "Ve třetí osobě přidáváme -s: she goes, he works, it rains."
+      },
+      {
+        q: "Fill in: 'She has worked here ___ 2019.'",
+        hint: "B1 – for vs. since",
         opts: ["for", "since", "from", "during"],
         ans: 1,
-        explanation: "Since = od konkrétního bodu v čase. For = po určitou dobu."
+        explanation: "Since = od konkrétního bodu. For = po určitou dobu (for 5 years). 2019 je bod → since."
       },
       {
-        q: "What does 'to procrastinate' mean?",
-        opts: ["Plánovat dopředu", "Odkládat úkoly na later", "Pracovat velmi tvrdě", "Cestovat v práci"],
-        ans: 1,
-        explanation: "Procrastinate = odkládat povinnosti na pozdější dobu."
-      },
-      {
-        q: "'If I ___ you, I'd apologize.' — fill in the blank.",
-        hint: "Druhý kondicionál",
+        q: "'If I ___ you, I would apologize.' — choose the correct verb.",
+        hint: "B2 – druhý kondicionál",
         opts: ["am", "would be", "were", "had been"],
         ans: 2,
-        explanation: "Druhý kondicionál: If + past simple (were pro I/he/she/it)."
+        explanation: "Druhý kondicionál: If + past simple (were pro všechny osoby). Popisuje nereálnou situaci."
       },
     ]
   },
@@ -266,31 +267,32 @@ export const QUIZ_DATA = {
     langEmoji: "🇫🇷",
     questions: [
       {
-        q: "Comment dit-on 'Je suis fatigué(e)' en tchèque?",
-        hint: "Základní věta",
-        opts: ["Jsem šťastný/á", "Jsem unavený/á", "Jsem hladový/á", "Jsem ztracený/á"],
+        q: "Que signifie 'Bonjour, je m'appelle Claire' ?",
+        hint: "A1 – základní představení",
+        opts: ["Nashledanou, jsem unavená", "Dobrý den, jmenuji se Claire", "Promiňte, kde je záchod?", "Chtěla bych kávu"],
         ans: 1,
-        explanation: "Fatigué(e) = unavený/á. Je suis = jsem."
+        explanation: "Bonjour = dobrý den / ahoj. Je m'appelle = jmenuji se. Základní věta pro každého."
       },
       {
-        q: "Quel est le bon article? '___ livre est intéressant.'",
-        hint: "Rody podstatných jmen",
-        opts: ["La", "Le", "Les", "Un"],
+        q: "Quel est le bon article ? '___ livre est intéressant.'",
+        hint: "A2 – rody podstatných jmen",
+        opts: ["La", "Le", "Les", "Une"],
         ans: 1,
-        explanation: "Livre (kniha) je mužského rodu → Le livre."
+        explanation: "Livre (kniha) je mužského rodu → Le livre. Feminine: la table, la femme."
       },
       {
-        q: "Que signifie 'Il fait beau aujourd'hui'?",
-        opts: ["Jsem nemocný", "Dnes je hezky", "Je to daleko", "Jdu nakupovat"],
-        ans: 1,
-        explanation: "Il fait beau = je hezky (počasí). Aujourd'hui = dnes."
+        q: "Choisissez la bonne forme : 'Nous ___ au cinéma hier.'",
+        hint: "B1 – passé composé",
+        opts: ["allons", "avons allé", "sommes allés", "allions"],
+        ans: 2,
+        explanation: "Aller tvoří passé composé s être, ne avoir: nous sommes allés. Pohybová slovesa = être."
       },
       {
-        q: "Choisissez la bonne forme: 'Nous ___ au cinéma hier.'",
-        hint: "Passé composé",
-        opts: ["allons", "sommes allés", "avons allé", "allions"],
-        ans: 1,
-        explanation: "Aller tvoří passé composé s être: nous sommes allés."
+        q: "Complétez : 'Il faut que tu ___ à la maison maintenant.'",
+        hint: "B2 – subjonctif présent",
+        opts: ["es", "seras", "sois", "était"],
+        ans: 2,
+        explanation: "Après 'il faut que' → subjonctif. Être → que tu sois. Typická B2 konstrukce."
       },
     ]
   },
@@ -299,30 +301,32 @@ export const QUIZ_DATA = {
     langEmoji: "🇪🇸",
     questions: [
       {
-        q: "¿Cuál es la traducción correcta de 'Tengo hambre'?",
-        opts: ["Mám žízeň", "Jsem nemocný", "Mám hlad", "Jsem unavený"],
+        q: "¿Qué significa 'Tengo hambre'?",
+        hint: "A1 – základní výrazy",
+        opts: ["Mám žízeň", "Jsem nemocný/á", "Mám hlad", "Jsem unavený/á"],
         ans: 2,
-        explanation: "Tener hambre = mít hlad. ¡Muy importante en España!"
+        explanation: "Tener hambre = mít hlad. Tener = mít. Hambre = hlad. Základní výraz ve španělštině."
       },
       {
-        q: "Elige la forma correcta del verbo: 'Ella ___ estudiante.'",
-        hint: "Ser vs. Estar",
-        opts: ["está", "es", "ha", "tiene"],
+        q: "Elige la forma correcta: 'Ella ___ estudiante.'",
+        hint: "A2 – ser vs. estar",
+        opts: ["está", "es", "tiene", "hace"],
         ans: 1,
-        explanation: "Ser se používá pro trvalé vlastnosti a povolání/identity."
-      },
-      {
-        q: "¿Qué significa 'Por favor, ¿dónde está el baño?'",
-        opts: ["Kolik to stojí?", "Kde je prosím záchod?", "Jak se jmenuješ?", "Chci jíst"],
-        ans: 1,
-        explanation: "Dónde está = kde je. Baño = koupelna/záchod. Por favor = prosím."
+        explanation: "Ser se používá pro trvalé vlastnosti, identity a povolání. Ella es estudiante = ona je studentka."
       },
       {
         q: "'Ayer ___ al mercado.' — elige el verbo correcto.",
-        hint: "Pretérito indefinido",
-        opts: ["voy", "iré", "fui", "iba"],
+        hint: "B1 – pretérito indefinido",
+        opts: ["voy", "iré", "iba", "fui"],
+        ans: 3,
+        explanation: "Fui = šel/šla jsem (minulý čas od ir). Ayer = včera → vyžaduje pretérito indefinido."
+      },
+      {
+        q: "Completa: 'Quiero que tú ___ más despacio.'",
+        hint: "B2 – subjuntivo presente",
+        opts: ["hablas", "hablarás", "hables", "hablarías"],
         ans: 2,
-        explanation: "Fui = šel/šla jsem (pretérito indefinido od ir)."
+        explanation: "Po 'querer que' + subjuntivo: hables (hablar → hable/hables). Typická B2 konstrukce."
       },
     ]
   },
@@ -332,29 +336,31 @@ export const QUIZ_DATA = {
     questions: [
       {
         q: "Was bedeutet 'Entschuldigung, wo ist der Bahnhof?'",
+        hint: "A1 – základní orientace",
         opts: ["Kolik stojí lístek?", "Promiňte, kde je nádraží?", "Kdy odjíždí vlak?", "Musím přestoupit?"],
         ans: 1,
-        explanation: "Entschuldigung = promiňte. Bahnhof = nádraží. Wo ist = kde je."
+        explanation: "Entschuldigung = promiňte. Wo ist = kde je. Bahnhof = nádraží. Klíčové pro orientaci ve městě."
       },
       {
-        q: "Welcher Artikel ist richtig? '___ Hund ist klein.'",
-        hint: "Rody podstatných jmen",
+        q: "Welcher Artikel ist richtig? '___ Hund ist groß.'",
+        hint: "A2 – rody podstatných jmen (der/die/das)",
         opts: ["Die", "Das", "Der", "Ein"],
         ans: 2,
-        explanation: "Hund (pes) je mužského rodu → Der Hund."
+        explanation: "Hund (pes) je mužského rodu → der. Groß = velký. Rod v němčině se musí učit nazpaměť."
       },
       {
-        q: "Was ist die korrekte Satzstellung? Ich ___ gestern ins Kino ___.",
-        hint: "Perfekt — složené časy",
-        opts: ["habe / gegangen", "bin / gegangen", "war / gegangen", "habe / gehen"],
+        q: "Ergänze: 'Ich ___ gestern ins Kino gegangen.'",
+        hint: "B1 – Perfekt s pohybovými slovesy",
+        opts: ["habe", "bin", "hatte", "war"],
         ans: 1,
-        explanation: "Pohybová slovesa v Perfektu: sein + Partizip II (gegangen)."
+        explanation: "Gehen je pohybové sloveso → Perfekt se tvoří s sein (bin), ne haben. Bin gegangen = šel jsem."
       },
       {
-        q: "Wie sagt man 'Ich freue mich, Sie kennenzulernen' auf Tschechisch?",
-        opts: ["Jak se jmenuješ?", "Těší mě, že vás poznávám", "Jak se máš?", "Rád tě vidím"],
-        ans: 1,
-        explanation: "Typická formální pozdravná fráze v němčině."
+        q: "Konjunktiv II: 'Wenn ich mehr Zeit ___, würde ich reisen.'",
+        hint: "B2 – Konjunktiv II (nereálná podmínka)",
+        opts: ["habe", "hatte", "hätte", "haben"],
+        ans: 2,
+        explanation: "Konjunktiv II od haben = hätte. Wenn ich hätte = kdybych měl/a. Hätte/wäre/würde jsou základy B2."
       },
     ]
   },
@@ -364,29 +370,31 @@ export const QUIZ_DATA = {
     questions: [
       {
         q: "Cosa significa 'Vorrei un caffè, per favore'?",
+        hint: "A1 – v kavárně",
         opts: ["Kde je kavárna?", "Máte dobrou kávu?", "Chtěl/a bych kávu, prosím", "Platím, prosím"],
         ans: 2,
-        explanation: "Vorrei = chtěl/a bych (zdvořilá forma). Per favore = prosím."
+        explanation: "Vorrei = chtěl/a bych (condizionale — zdvořilá forma). Per favore = prosím. Základní fráze v baru."
       },
       {
         q: "Scegli l'articolo corretto: '___ pizza è buona.'",
-        hint: "Rody v italštině",
-        opts: ["Il", "La", "Lo", "L'"],
-        ans: 1,
-        explanation: "Pizza je ženského rodu → La pizza. Buona = dobrá."
-      },
-      {
-        q: "Come si traduce 'Dove sei nato/a?'",
-        opts: ["Kde bydlíš?", "Kde jsi se narodil/a?", "Kolik ti je let?", "Jak se jmenuješ?"],
-        ans: 1,
-        explanation: "Dove = kde. Essere nato/a = narodit se. Časté biografie."
+        hint: "A2 – rody v italštině",
+        opts: ["Il", "Lo", "La", "L'"],
+        ans: 2,
+        explanation: "Pizza je ženského rodu → la pizza. Il pro mužský, la pro ženský, l' před samohláskou."
       },
       {
         q: "Completa: 'Ieri ___ al mare con gli amici.'",
-        hint: "Passato prossimo",
-        opts: ["vado", "sono andato/a", "andrò", "andavo"],
-        ans: 1,
-        explanation: "Andare tvoří passato prossimo s essere: sono andato/a."
+        hint: "B1 – passato prossimo",
+        opts: ["vado", "andrò", "andavo", "sono andato/a"],
+        ans: 3,
+        explanation: "Andare tvoří passato prossimo s essere: sono andato/a. Ieri = včera → minulý čas."
+      },
+      {
+        q: "Scegli la forma corretta: 'Penso che lui ___ a casa adesso.'",
+        hint: "B2 – congiuntivo presente",
+        opts: ["è", "sarà", "sia", "stia"],
+        ans: 2,
+        explanation: "Dopo 'pensare che' → congiuntivo: sia (essere). Typická B2 konstrukce vyjadřující domněnku."
       },
     ]
   }

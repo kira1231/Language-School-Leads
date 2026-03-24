@@ -8,7 +8,7 @@ export default function PricingBlock() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">Ceník</h2>
           <p className="text-lg text-muted-foreground">
-            Zkušební lekce je placená, protože jde o plnohodnotnou 60minutovou lekci, ne jen krátkou konzultaci zdarma. Skutečný posun vyžaduje čas a pozornost.
+            Zkušební lekce je placená, protože jde o plnohodnotnou 55minutovou lekci, ne jen krátkou konzultaci zdarma. Skutečný posun vyžaduje čas a pozornost.
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export default function PricingBlock() {
             <h3 className="text-xl font-bold text-center mt-2">Zkušební lekce</h3>
             <div className="my-6 text-center">
               <span className="text-4xl font-extrabold">490 Kč</span>
-              <span className="text-muted-foreground"> / 60 min</span>
+              <span className="text-muted-foreground"> / 55 min</span>
             </div>
             <ul className="space-y-4 mb-8 flex-grow">
               <li className="flex items-start gap-3 text-muted-foreground"><Check className="w-5 h-5 text-primary shrink-0" /> Plnohodnotná lekce</li>

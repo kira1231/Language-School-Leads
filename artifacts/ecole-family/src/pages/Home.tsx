@@ -9,7 +9,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import LeadForm from "@/components/LeadForm";
 
 const BENEFITS = [
-  { title: "Mluvíte od první minuty", text: "Žádné čekání na ostatní. Vy jste středem lekce a konverzujete 60 minut." },
+  { title: "Mluvíte od první minuty", text: "Žádné čekání na ostatní. Vy jste středem lekce a konverzujete 55 minut." },
   { title: "Vlastní tempo", text: "Opakujete, co potřebujete zrovna vy, ne co diktuje rychlost skupiny." },
   { title: "Okamžitá zpětná vazba", text: "Lektor slyší a opravuje pouze vaše chyby, učíte se rychleji." },
   { title: "Témata, která vás zajímají", text: "Žádné nudné učebnice. Trénujeme situace, které reálně využijete." },
@@ -118,7 +118,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-sm md:text-base font-medium text-foreground/70">
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-primary" /> 60 minut 1 na 1</span>
+              <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-primary" /> 55 minut 1 na 1</span>
               <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-primary" /> Flexibilní rozvrh</span>
               <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-primary" /> Podpora v chatu</span>
               <span className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5 text-primary" /> Online odkudkoliv</span>
@@ -294,7 +294,7 @@ export default function Home() {
               <div className="relative z-10">
                 <h2 className="text-3xl md:text-4xl font-bold mb-5">Začněte ještě dnes</h2>
                 <p className="text-lg text-muted-foreground mb-10">
-                  Zkušební lekce stojí 490 Kč a trvá plných 60 minut. Žádné závazky.
+                  Zkušební lekce stojí 490 Kč a trvá 55 minut. Žádné závazky.
                 </p>
                 
                 <div className="flex flex-col gap-4 max-w-sm mx-auto mb-12">

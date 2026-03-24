@@ -1,0 +1,131 @@
+Update the existing project, do NOT rebuild from scratch.
+
+IMPORTANT:
+Keep all existing functionality working:
+- Telegram form
+- WhatsApp buttons
+- routing
+- SEO structure
+
+Only apply the following improvements.
+
+==================================================
+1. LOGO SIZE FIX
+==================================================
+
+The logo is still too small.
+
+Tasks:
+- Increase logo size in header (make it clearly visible and readable)
+- Increase logo size in footer as well
+- Keep proportions correct (do NOT stretch)
+- Ensure spacing around logo looks balanced
+
+Goal:
+Logo should feel like a strong brand element, not a small icon.
+
+==================================================
+2. QUIZ CONTENT IMPROVEMENT
+==================================================
+
+Current quizzes look fine visually, but content is inconsistent.
+
+Problems:
+- questions do not match the level shown at the end
+- results feel inaccurate
+
+Tasks:
+- Review ALL quizzes on all language pages:
+  - English
+  - French
+  - Spanish
+  - German
+  - Italian
+
+- Adjust questions so that:
+  - difficulty progression makes sense
+  - result (level) matches answers
+
+- Keep quizzes simple (3–5 questions), but:
+  - more logical
+  - more realistic
+
+- Make sure:
+  - beginner questions are actually beginner
+  - intermediate questions are not too easy
+
+Do NOT overcomplicate logic — just improve consistency.
+
+==================================================
+3. HERO VISUAL IMPROVEMENT (LANGUAGE PAGES)
+==================================================
+
+Language pages need stronger visual first screen.
+
+Tasks:
+- Add a visual element to the hero section of each language page
+
+Options:
+- flag of the language country (subtle, not too aggressive)
+- or a clean, modern illustration
+- or a soft background image related to the language/culture
+
+IMPORTANT:
+- keep style consistent with the rest of the site
+- do NOT make it look cheap or cluttered
+- keep it modern, soft, premium
+
+Goal:
+Make the first screen more visually engaging and recognizable per language.
+
+==================================================
+4. LESSON DURATION FIX (VERY IMPORTANT)
+==================================================
+
+Currently the website says 60 minutes.
+
+Change it everywhere to:
+
+👉 55 minutes
+
+Tasks:
+- Find ALL occurrences across the entire site
+- Update text:
+  - hero
+  - pricing
+  - benefits
+  - FAQ
+  - any mentions
+
+IMPORTANT:
+- Do not miss any place
+- Keep text natural after update
+
+==================================================
+5. CONSISTENCY CHECK
+==================================================
+
+After all updates:
+
+- ensure design consistency across all pages
+- ensure spacing is still correct
+- ensure hero sections look balanced
+- ensure quizzes still work
+- ensure mobile layout is not broken
+
+==================================================
+6. FINAL TEST
+==================================================
+
+After implementation:
+
+Test:
+1. One quiz on a language page
+2. WhatsApp button
+3. Form submission
+4. Mobile view
+
+Then tell me:
+- which files were updated
+- what exactly was changed
+- confirm everything still works

@@ -9,11 +9,11 @@ export interface FaqItem {
 export const COMMON_FAQS: FaqItem[] = [
   {
     question: "Proč je zkušební lekce placená?",
-    answer: "Trvá plných 60 minut a jde o skutečnou lekci vedenou zkušeným lektorem. Není to jen 15minutová konzultace zdarma – odnesete si z ní reálný posun, plán a nová slovíčka."
+    answer: "Trvá plných 55 minut a jde o skutečnou lekci vedenou zkušeným lektorem. Není to jen 15minutová konzultace zdarma – odnesete si z ní reálný posun, plán a nová slovíčka."
   },
   {
     question: "Jsou lekce opravdu individuální?",
-    answer: "Ano, všechny naše lekce probíhají výhradně ve formátu 1 na 1. Lektor se po celých 60 minut věnuje jen vám, vašemu tempu a cílům."
+    answer: "Ano, všechny naše lekce probíhají výhradně ve formátu 1 na 1. Lektor se po celých 55 minut věnuje jen vám, vašemu tempu a cílům."
   },
   {
     question: "Jak rychle uvidím výsledky?",
@@ -37,7 +37,7 @@ export const COMMON_FAQS: FaqItem[] = [
   },
   {
     question: "Jak dlouhá je lekce?",
-    answer: "Naše standardní lekce trvá celých 60 minut, abychom měli dostatek času na konverzaci, zpětnou vazbu i vysvětlení nového."
+    answer: "Naše standardní lekce trvá 55 minut, abychom měli dostatek času na konverzaci, zpětnou vazbu i vysvětlení nového."
   }
 ];
 
