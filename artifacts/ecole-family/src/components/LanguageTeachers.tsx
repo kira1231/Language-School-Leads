@@ -124,7 +124,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   spanelstina: [
     {
-      photo: U("photo-1502767089025-6572583495b0"),
+      photo: U("photo-1524504388940-b1c1722653e1"),
       name: "Martina Veselá",
       spec: "Cestování & každodenní situace",
       langs: "Lektorka (CZ)",
