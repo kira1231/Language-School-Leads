@@ -5,6 +5,7 @@ import PricingBlock from "./PricingBlock";
 import TestimonialCard, { TESTIMONIALS } from "./TestimonialCard";
 import FaqAccordion, { COMMON_FAQS } from "./FaqAccordion";
 import LanguageQuiz, { QUIZ_DATA } from "./LanguageQuiz";
+import { LanguageTeachersSection, LANG_TEACHERS } from "./LanguageTeachers";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { motion } from "framer-motion";
@@ -126,6 +127,11 @@ export default function CourseTemplate({
           </div>
         </div>
       </section>
+
+      {/* LANGUAGE TEACHERS */}
+      {LANG_TEACHERS[pageId] && (
+        <LanguageTeachersSection teachers={LANG_TEACHERS[pageId]} />
+      )}
 
       {/* PRICING */}
       <PricingBlock />

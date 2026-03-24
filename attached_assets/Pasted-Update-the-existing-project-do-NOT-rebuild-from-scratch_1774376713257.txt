@@ -1,0 +1,102 @@
+Update the existing project, do NOT rebuild from scratch.
+
+IMPORTANT:
+Keep all current functionality working:
+- Telegram form
+- WhatsApp buttons
+- layout and navigation
+- SEO structure
+
+==================================================
+ADD TEACHERS SECTION TO EACH LANGUAGE PAGE
+==================================================
+
+Currently, the homepage has a teachers block.
+
+Task:
+1. Add a similar teachers section to EACH language page:
+   - English page
+   - French page
+   - Spanish page
+   - German page
+   - Italian page
+
+2. Each language page must have its OWN teachers:
+   - do NOT reuse the same teachers from homepage
+   - do NOT reuse the same photos
+
+3. For each language:
+   create 2–3 teachers with:
+
+   - realistic photo (not too “stock-like”)
+   - name
+   - short description
+   - specialization relevant to that language
+
+==================================================
+LANGUAGE-SPECIFIC LOGIC (IMPORTANT)
+==================================================
+
+Teachers must match the language:
+
+ENGLISH:
+- business English
+- job interviews
+- daily communication
+
+FRENCH:
+- travel
+- relocation
+- conversation
+- culture
+
+SPANISH:
+- speaking confidence
+- travel
+- everyday communication
+
+GERMAN:
+- structure
+- work
+- relocation
+
+ITALIAN:
+- conversation
+- travel
+- lifestyle
+
+Do NOT mix competencies between languages.
+
+==================================================
+DESIGN REQUIREMENTS
+==================================================
+
+- keep same visual style as homepage teachers block
+- consistent spacing, cards, shadows, rounded corners
+- same layout system
+- adapt content only
+
+==================================================
+QUALITY RULES
+==================================================
+
+- teachers must feel human and different
+- vary tone of descriptions
+- do not make them sound identical
+- avoid generic phrases
+
+==================================================
+AFTER IMPLEMENTATION
+==================================================
+
+1. Confirm:
+- each language page has its own teachers
+- no duplicate photos
+- no duplicate text
+
+2. Check:
+- mobile layout
+- spacing
+- consistency with homepage
+
+3. Tell me which files were updated
