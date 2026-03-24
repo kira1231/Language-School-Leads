@@ -21,7 +21,13 @@ interface CourseTemplateProps {
   h1: string;
   intro: string;
 }
-
+const LANG_FLAGS: Record<string, string> = {
+  anglictina:    "🇬🇧",
+  francouzstina: "🇫🇷",
+  spanelstina:   "🇪🇸",
+  nemcina:       "🇩🇪",
+  italstina:     "🇮🇹",
+};
 
 const LANGUAGES = [
   { id: "anglictina",    label: "Angličtina",   flag: "🇬🇧" },
@@ -103,30 +109,28 @@ export default function CourseTemplate({
     <div className="min-h-screen bg-background pt-24">
 
       {/* ── HERO ── */}
-      <section className="py-20 lg:py-32 relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, hsl(268 55% 48%) 0%, hsl(278 58% 58%) 50%, hsl(293 70% 66%) 100%)" }}
-      >
-        {/* Decorative orbs */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full blur-[120px] opacity-30"
-            style={{ background: "radial-gradient(ellipse, hsl(293 100% 75%), transparent 70%)" }} />
-          <div className="absolute -bottom-32 -left-32 w-[480px] h-[480px] rounded-full blur-[110px] opacity-25"
-            style={{ background: "radial-gradient(ellipse, hsl(260 80% 60%), transparent 70%)" }} />
-          {/* Subtle light grid */}
-          <div className="absolute inset-0 opacity-[0.04]"
-            style={{ backgroundImage: "radial-gradient(white 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
-        </div>
-
+      <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
+        {/* Decorative flag */}
+        {LANG_FLAGS[pageId] && (
+          <div
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-[140px] lg:text-[200px] pointer-events-none select-none hidden sm:block"
+            style={{ opacity: 0.06, filter: "saturate(0.6)" }}
+            aria-hidden="true"
+          >
+            {LANG_FLAGS[pageId]}
+          </div>
+        )}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-7 text-sm font-semibold text-white/90">
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border shadow-sm mb-6 text-sm font-semibold text-primary">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               Individuální kurzy {langGenitive} online
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-7 leading-tight text-white">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight">
               {h1}
             </h1>
-            <p className="text-lg md:text-xl text-white/75 mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-3xl mx-auto">
               {intro}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -134,14 +138,12 @@ export default function CourseTemplate({
                 href={getWhatsAppLink(whatsappMessage)}
                 target="_blank"
                 rel="noopener"
-                className="pill-button-whatsapp w-full sm:w-auto text-lg shadow-2xl"
+                className="pill-button-whatsapp w-full sm:w-auto text-lg"
                 data-cta="hero-whatsapp"
               >
                 Rezervovat zkušební lekci
               </a>
-              <a href="#formular"
-                className="w-full sm:w-auto text-lg font-semibold px-8 py-4 rounded-full border-2 border-white/40 text-white hover:bg-white/10 backdrop-blur-sm transition-all duration-200"
-              >
+              <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg">
                 Mám dotaz
               </a>
             </div>
