@@ -7,7 +7,7 @@ import FaqAccordion, { COMMON_FAQS } from "./FaqAccordion";
 import LanguageQuiz, { QUIZ_DATA } from "./LanguageQuiz";
 import { LanguageTeachersSection, LANG_TEACHERS } from "./LanguageTeachers";
 import { WHO_FOR_DATA, BENEFITS_DATA } from "@/data/langData";
-import { Clock, MessageSquare, Mic2, Gauge, User, TrendingUp } from "lucide-react";
+import { Clock, MessageSquare, Mic2, Gauge, User, TrendingUp, CheckCircle2 } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { motion } from "framer-motion";
 
@@ -106,34 +106,87 @@ export default function CourseTemplate({
     <div className="min-h-screen bg-background pt-24">
 
       {/* ── HERO ── */}
-      <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
+      <section className="bg-hero-gradient pt-24 pb-28 lg:pt-32 lg:pb-36 relative overflow-hidden">
+        {/* Decorative blobs */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-20 right-0 w-[500px] h-[500px] rounded-full opacity-25 blur-[100px]"
+            style={{ background: "radial-gradient(ellipse, hsl(293 85% 61%), transparent 70%)" }} />
+          <div className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full opacity-20 blur-[110px]"
+            style={{ background: "radial-gradient(ellipse, hsl(278 60% 46%), transparent 70%)" }} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] rounded-full opacity-10 blur-[80px]"
+            style={{ background: "radial-gradient(ellipse, hsl(280 80% 70%), transparent 70%)" }} />
+        </div>
+
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border shadow-sm mb-6 text-sm font-semibold text-primary">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-primary/20 shadow-sm mb-8 text-sm font-semibold text-primary">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               Individuální kurzy {langGenitive} online
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight">
-              {h1}
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-3xl mx-auto">
-              {intro}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a
-                href={getWhatsAppLink(whatsappMessage)}
-                target="_blank"
-                rel="noopener"
-                className="pill-button-whatsapp w-full sm:w-auto text-lg"
-                data-cta="hero-whatsapp"
-              >
-                Rezervovat zkušební lekci
-              </a>
-              <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg">
-                Mám dotaz
-              </a>
-            </div>
+          </motion.div>
+
+          {/* Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight"
+          >
+            {(() => {
+              const parts = h1.split(" – ");
+              return parts.length === 2 ? (
+                <>
+                  {parts[0]}<br />
+                  <span className="text-gradient">{parts[1]}</span>
+                </>
+              ) : (
+                h1
+              );
+            })()}
+          </motion.h1>
+
+          {/* Intro */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-3xl mx-auto"
+          >
+            {intro}
+          </motion.p>
+
+          {/* CTA buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10"
+          >
+            <a
+              href={getWhatsAppLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener"
+              className="pill-button-whatsapp w-full sm:w-auto text-lg px-10 py-4"
+              data-cta="hero-whatsapp"
+            >
+              Rezervovat zkušební lekci
+            </a>
+            <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg px-10 py-4">
+              Mám dotaz
+            </a>
+          </motion.div>
+
+          {/* Trust badges */}
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="flex flex-wrap justify-center gap-5 md:gap-8 text-sm font-medium text-foreground/60"
+          >
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> 55 minut 1 na 1</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Flexibilní rozvrh</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Podpora v chatu</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-primary" /> Online odkudkoliv</span>
           </motion.div>
         </div>
       </section>
