@@ -165,7 +165,7 @@ export default function CourseTemplate({
             <motion.div
               key={i}
               className={[
-                "absolute backdrop-blur-sm border border-white/30 bg-white/10 text-white font-semibold rounded-2xl shadow-lg select-none",
+                "absolute backdrop-blur-sm border border-primary/20 bg-white/70 text-primary font-semibold rounded-2xl shadow-md select-none",
                 item.size === "lg" ? "text-xl px-5 py-2.5" :
                 item.size === "md" ? "text-base px-4 py-2" :
                 "text-sm px-3 py-1.5"
@@ -196,9 +196,9 @@ export default function CourseTemplate({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 shadow-sm mb-6 text-sm font-semibold text-white"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-primary/20 shadow-sm mb-6 text-sm font-semibold text-primary"
             >
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               Individuální kurzy {langGenitive} online
             </motion.div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight">
