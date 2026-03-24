@@ -38,11 +38,11 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 z-50">
+          <Link href="/" className="flex items-center z-50 py-1 px-1">
             <img 
               src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
               alt="Écôle Family" 
-              className="h-10 w-auto object-contain" 
+              className="h-14 w-auto object-contain" 
             />
           </Link>
 
@@ -93,7 +93,7 @@ export default function Navbar() {
           <img 
             src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
             alt="Écôle Family" 
-            className="h-10 w-auto object-contain" 
+            className="h-12 w-auto object-contain" 
           />
         </div>
         <nav className="flex flex-col gap-4 mb-10">
