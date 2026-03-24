@@ -104,7 +104,7 @@ export default function CourseTemplate({
 
       {/* ── HERO ── */}
       <section className="py-20 lg:py-32 relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, hsl(270 65% 22%) 0%, hsl(278 60% 38%) 45%, hsl(293 85% 52%) 100%)" }}
+        style={{ background: "linear-gradient(135deg, hsl(268 55% 48%) 0%, hsl(278 58% 58%) 50%, hsl(293 70% 66%) 100%)" }}
       >
         {/* Decorative orbs */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
