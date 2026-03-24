@@ -39,7 +39,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 z-50">
-            <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Écôle Family" className="h-8 w-auto object-contain" />
+            <img 
+              src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
+              alt="Écôle Family" 
+              className="h-10 w-auto object-contain" 
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -85,6 +89,13 @@ export default function Navbar() {
           mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
       >
+        <div className="flex items-center mb-8">
+          <img 
+            src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
+            alt="Écôle Family" 
+            className="h-10 w-auto object-contain" 
+          />
+        </div>
         <nav className="flex flex-col gap-4 mb-10">
           <Link href="/" className="text-2xl font-bold pb-4 border-b border-border">Domů</Link>
           {navLinks.map((link) => (

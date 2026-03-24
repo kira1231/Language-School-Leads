@@ -4,6 +4,7 @@ import LeadForm from "./LeadForm";
 import PricingBlock from "./PricingBlock";
 import TestimonialCard, { TESTIMONIALS } from "./TestimonialCard";
 import FaqAccordion, { COMMON_FAQS } from "./FaqAccordion";
+import LanguageQuiz, { QUIZ_DATA } from "./LanguageQuiz";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { motion } from "framer-motion";
@@ -141,6 +142,16 @@ export default function CourseTemplate({
             </div>
           </div>
         </section>
+      )}
+
+      {/* LANGUAGE QUIZ */}
+      {QUIZ_DATA[pageId as keyof typeof QUIZ_DATA] && (
+        <LanguageQuiz
+          lang={QUIZ_DATA[pageId as keyof typeof QUIZ_DATA].lang}
+          langEmoji={QUIZ_DATA[pageId as keyof typeof QUIZ_DATA].langEmoji}
+          questions={QUIZ_DATA[pageId as keyof typeof QUIZ_DATA].questions}
+          whatsappMessage={whatsappMessage}
+        />
       )}
 
       {/* FAQ & FORM */}

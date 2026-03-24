@@ -32,6 +32,8 @@
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #20BA5A;
 
+  --color-magenta: hsl(var(--magenta));
+
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -39,39 +41,42 @@
   --radius-2xl: 2rem;
   --radius-pill: 9999px;
 
-  --shadow-subtle: 0 4px 20px -2px rgba(124, 58, 237, 0.05);
-  --shadow-hover: 0 10px 30px -5px rgba(124, 58, 237, 0.15);
+  --shadow-subtle: 0 4px 20px -2px rgba(107, 33, 168, 0.06);
+  --shadow-hover: 0 10px 30px -5px rgba(107, 33, 168, 0.18);
   --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.04);
 }
 
 :root {
-  /* Core Colors - Clean minimal with soft purple */
+  /* Core Colors */
   --background: 0 0% 100%;
   --foreground: 224 71% 4%;
   
   --card: 0 0% 100%;
   --card-foreground: 224 71% 4%;
   
-  /* Primary Violet/Purple - #7C3AED */
-  --primary: 262 83% 58%;
+  /* Primary: deep purple from logo "Ecole" — #7B2FBE */
+  --primary: 278 60% 46%;
   --primary-foreground: 0 0% 100%;
   
-  /* Soft purple secondary */
-  --secondary: 250 100% 97%;
-  --secondary-foreground: 262 83% 30%;
+  /* Magenta: hot pink from logo "family" — #D946EF */
+  --magenta: 293 85% 61%;
+
+  /* Soft lavender secondary */
+  --secondary: 280 60% 96%;
+  --secondary-foreground: 278 60% 30%;
   
-  --muted: 250 60% 97%;
+  --muted: 280 40% 96%;
   --muted-foreground: 215 20% 45%;
   
-  --accent: 250 100% 95%;
-  --accent-foreground: 262 83% 30%;
+  --accent: 280 80% 94%;
+  --accent-foreground: 278 60% 30%;
   
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 250 50% 90%;
-  --input: 250 50% 85%;
-  --ring: 262 83% 58%;
+  --border: 280 30% 88%;
+  --input: 280 30% 84%;
+  --ring: 278 60% 46%;
 }
 
 @layer base {
@@ -91,11 +96,18 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#a78bfa];
+    background: linear-gradient(135deg, hsl(278 60% 46%), hsl(293 85% 61%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .bg-hero-gradient {
-    background: linear-gradient(135deg, hsl(250 100% 97%) 0%, hsl(0 0% 100%) 100%);
+    background: linear-gradient(145deg, hsl(280 80% 97%) 0%, hsl(293 60% 97%) 50%, hsl(0 0% 100%) 100%);
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, hsl(278 60% 46%) 0%, hsl(293 85% 55%) 100%);
   }
 
   .glass-panel {
@@ -103,7 +115,7 @@
   }
   
   .glass-nav {
-    @apply bg-white/80 backdrop-blur-lg border-b border-border/40 shadow-sm transition-all duration-300;
+    @apply bg-white/85 backdrop-blur-lg border-b border-border/40 shadow-sm transition-all duration-300;
   }
 
   .pill-button {
@@ -111,7 +123,8 @@
   }
   
   .pill-button-primary {
-    @apply inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold transition-all duration-300 active:scale-[0.98] bg-primary text-primary-foreground shadow-lg hover:-translate-y-0.5;
+    background: linear-gradient(135deg, hsl(278 60% 46%) 0%, hsl(293 85% 55%) 100%);
+    @apply inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold transition-all duration-300 active:scale-[0.98] text-white shadow-lg hover:-translate-y-0.5 hover:shadow-xl;
   }
   
   .pill-button-whatsapp {
