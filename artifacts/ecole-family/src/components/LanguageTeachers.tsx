@@ -154,7 +154,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
   ],
   nemcina: [
     {
-      photo: U("photo-1506794778202-cad84cf45f1d"),
+      photo: U("photo-1508214751196-bcfd4ca60f91"),
       name: "Veronika Novotná",
       spec: "Němčina pro práci & život v DE",
       langs: "Lektorka (CZ)",
@@ -175,7 +175,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Pomáhá studentům rozmluvit se a získat jistotu při komunikaci.",
     },
     {
-      photo: U("photo-1508214751196-bcfd4ca60f91"),
+      photo: U("photo-1506794778202-cad84cf45f1d"),
       name: "František Šimánek",
       spec: "Gramatika & pevné základy",
       langs: "Lektor (CZ)",
