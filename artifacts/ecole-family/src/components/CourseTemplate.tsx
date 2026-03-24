@@ -22,12 +22,47 @@ interface CourseTemplateProps {
   intro: string;
 }
 
-const LANG_FLAGS: Record<string, string> = {
-  anglictina:    "🇬🇧",
-  francouzstina: "🇫🇷",
-  spanelstina:   "🇪🇸",
-  nemcina:       "🇩🇪",
-  italstina:     "🇮🇹",
+const LANG_WORDS: Record<string, { word: string; x: number; y: number; delay: number; size: "sm" | "md" | "lg" }[]> = {
+  anglictina: [
+    { word: "Hello", x: 8, y: 15, delay: 0, size: "lg" },
+    { word: "Fluency", x: 80, y: 20, delay: 0.4, size: "md" },
+    { word: "Progress", x: 72, y: 70, delay: 0.8, size: "sm" },
+    { word: "Speaking", x: 12, y: 72, delay: 1.2, size: "md" },
+    { word: "Confidence", x: 45, y: 8, delay: 0.6, size: "sm" },
+    { word: "Grammar", x: 88, y: 48, delay: 1.0, size: "sm" },
+  ],
+  francouzstina: [
+    { word: "Bonjour", x: 7, y: 18, delay: 0, size: "lg" },
+    { word: "Merci", x: 82, y: 15, delay: 0.4, size: "md" },
+    { word: "Liberté", x: 75, y: 68, delay: 0.8, size: "sm" },
+    { word: "Parler", x: 10, y: 70, delay: 1.2, size: "md" },
+    { word: "Culture", x: 42, y: 10, delay: 0.6, size: "sm" },
+    { word: "Élégance", x: 86, y: 50, delay: 1.0, size: "sm" },
+  ],
+  spanelstina: [
+    { word: "¡Hola!", x: 7, y: 16, delay: 0, size: "lg" },
+    { word: "Gracias", x: 80, y: 18, delay: 0.4, size: "md" },
+    { word: "Cultura", x: 74, y: 70, delay: 0.8, size: "sm" },
+    { word: "Hablar", x: 11, y: 72, delay: 1.2, size: "md" },
+    { word: "Pasión", x: 44, y: 8, delay: 0.6, size: "sm" },
+    { word: "¡Vamos!", x: 87, y: 46, delay: 1.0, size: "sm" },
+  ],
+  nemcina: [
+    { word: "Guten Tag", x: 6, y: 18, delay: 0, size: "lg" },
+    { word: "Danke", x: 82, y: 16, delay: 0.4, size: "md" },
+    { word: "Sprache", x: 76, y: 68, delay: 0.8, size: "sm" },
+    { word: "Lernen", x: 10, y: 70, delay: 1.2, size: "md" },
+    { word: "Erfolg", x: 43, y: 9, delay: 0.6, size: "sm" },
+    { word: "Präzision", x: 87, y: 48, delay: 1.0, size: "sm" },
+  ],
+  italstina: [
+    { word: "Ciao!", x: 8, y: 16, delay: 0, size: "lg" },
+    { word: "Grazie", x: 81, y: 18, delay: 0.4, size: "md" },
+    { word: "Bellezza", x: 74, y: 70, delay: 0.8, size: "sm" },
+    { word: "Parlare", x: 11, y: 72, delay: 1.2, size: "md" },
+    { word: "Cultura", x: 44, y: 8, delay: 0.6, size: "sm" },
+    { word: "Passione", x: 86, y: 48, delay: 1.0, size: "sm" },
+  ],
 };
 
 const LANGUAGES = [
@@ -110,28 +145,66 @@ export default function CourseTemplate({
     <div className="min-h-screen bg-background pt-24">
 
       {/* ── HERO ── */}
-      <section className="bg-hero-gradient py-20 lg:py-28 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
-        {/* Decorative flag */}
-        {LANG_FLAGS[pageId] && (
-          <div
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[140px] lg:text-[200px] pointer-events-none select-none hidden sm:block"
-            style={{ opacity: 0.06, filter: "saturate(0.6)" }}
-            aria-hidden="true"
-          >
-            {LANG_FLAGS[pageId]}
-          </div>
-        )}
+      <section className="bg-hero-gradient py-20 lg:py-32 relative overflow-hidden">
+        {/* Gradient orbs */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full opacity-25 blur-[90px]"
+            style={{ background: "radial-gradient(ellipse, hsl(293 85% 61%), transparent 70%)" }} />
+          <div className="absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full opacity-20 blur-[100px]"
+            style={{ background: "radial-gradient(ellipse, hsl(278 60% 46%), transparent 70%)" }} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full opacity-10 blur-[80px]"
+            style={{ background: "radial-gradient(ellipse, hsl(293 85% 70%), transparent 70%)" }} />
+          {/* Dot grid */}
+          <div className="absolute inset-0 opacity-[0.035]"
+            style={{ backgroundImage: "radial-gradient(hsl(278 60% 30%) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+        </div>
+
+        {/* Floating word chips */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden hidden lg:block" aria-hidden="true">
+          {(LANG_WORDS[pageId] ?? []).map((item, i) => (
+            <motion.div
+              key={i}
+              className={[
+                "absolute backdrop-blur-sm border border-white/30 bg-white/10 text-white font-semibold rounded-2xl shadow-lg select-none",
+                item.size === "lg" ? "text-xl px-5 py-2.5" :
+                item.size === "md" ? "text-base px-4 py-2" :
+                "text-sm px-3 py-1.5"
+              ].join(" ")}
+              style={{ left: `${item.x}%`, top: `${item.y}%` }}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
+              animate={{
+                opacity: [0, 0.85, 0.85, 0],
+                y: [12, 0, -10, -22],
+                scale: [0.9, 1, 1, 0.95],
+              }}
+              transition={{
+                duration: 6,
+                delay: item.delay,
+                repeat: Infinity,
+                repeatDelay: 2,
+                ease: "easeInOut",
+              }}
+            >
+              {item.word}
+            </motion.div>
+          ))}
+        </div>
+
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border shadow-sm mb-6 text-sm font-semibold text-primary">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 shadow-sm mb-6 text-sm font-semibold text-white"
+            >
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               Individuální kurzy {langGenitive} online
-            </div>
+            </motion.div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight">
               {h1}
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl md:text-2xl text-foreground/70 mb-10 leading-relaxed max-w-3xl mx-auto">
               {intro}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -139,12 +212,12 @@ export default function CourseTemplate({
                 href={getWhatsAppLink(whatsappMessage)}
                 target="_blank"
                 rel="noopener"
-                className="pill-button-whatsapp w-full sm:w-auto text-lg"
+                className="pill-button-whatsapp w-full sm:w-auto text-lg shadow-xl"
                 data-cta="hero-whatsapp"
               >
                 Rezervovat zkušební lekci
               </a>
-              <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg">
+              <a href="#formular" className="pill-button-outline w-full sm:w-auto text-lg backdrop-blur-sm bg-white/60">
                 Mám dotaz
               </a>
             </div>
