@@ -31,26 +31,28 @@ export default function Navbar() {
   ];
 
   return (
-    <header 
+    <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass-nav py-3" : "bg-transparent py-5"
+        isScrolled ? "glass-nav py-2" : "bg-transparent py-2"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center z-50 py-1 px-1">
-            <img 
-              src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
-              alt="Écôle Family" 
-              className="h-32 w-auto object-contain" 
+        <div className="flex items-center justify-between h-20">
+
+          {/* Logo */}
+          <Link href="/" className="flex items-center shrink-0 z-50">
+            <img
+              src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`}
+              alt="Écôle Family"
+              className="h-20 w-auto object-contain"
             />
           </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => (
-              <Link 
-                key={link.path} 
+              <Link
+                key={link.path}
                 href={link.path}
                 className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all hover:bg-secondary hover:text-primary ${
                   location === link.path ? "text-primary bg-secondary/50" : "text-foreground/80"
@@ -61,10 +63,11 @@ export default function Navbar() {
             ))}
           </nav>
 
+          {/* WhatsApp CTA */}
           <div className="hidden lg:flex items-center">
-            <a 
-              href={getWhatsAppLink(WA_MESSAGES.general)} 
-              target="_blank" 
+            <a
+              href={getWhatsAppLink(WA_MESSAGES.general)}
+              target="_blank"
               rel="noopener"
               className="pill-button-whatsapp px-5 py-2.5 text-sm"
               data-cta="nav-whatsapp"
@@ -74,7 +77,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
+          <button
             className="lg:hidden p-2 -mr-2 text-foreground z-50"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -84,23 +87,23 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <div 
-        className={`fixed inset-0 bg-white z-40 transition-all duration-300 flex flex-col pt-24 px-6 ${
+      <div
+        className={`fixed inset-0 bg-white z-40 transition-all duration-300 flex flex-col pt-28 px-6 ${
           mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
       >
         <div className="flex items-center mb-8">
-          <img 
-            src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`} 
-            alt="Écôle Family" 
-            className="h-24 w-auto object-contain" 
+          <img
+            src={`${import.meta.env.BASE_URL}images/ecole-family-logo.png`}
+            alt="Écôle Family"
+            className="h-16 w-auto object-contain"
           />
         </div>
         <nav className="flex flex-col gap-4 mb-10">
           <Link href="/" className="text-2xl font-bold pb-4 border-b border-border">Domů</Link>
           {navLinks.map((link) => (
-            <Link 
-              key={link.path} 
+            <Link
+              key={link.path}
               href={link.path}
               className="text-2xl font-bold text-foreground/80 hover:text-primary transition-colors"
             >
@@ -108,9 +111,9 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
-        <a 
-          href={getWhatsAppLink(WA_MESSAGES.general)} 
-          target="_blank" 
+        <a
+          href={getWhatsAppLink(WA_MESSAGES.general)}
+          target="_blank"
           rel="noopener"
           className="pill-button-whatsapp w-full justify-center text-lg py-4"
         >

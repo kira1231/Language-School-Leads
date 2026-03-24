@@ -41,7 +41,7 @@ export default function Home() {
   });
 
   return (
-    <div className="bg-background pt-20">
+    <div className="bg-background pt-24">
       {/* HERO SECTION */}
       <section className="bg-hero-gradient relative pt-20 pb-28 md:pt-32 md:pb-40 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
