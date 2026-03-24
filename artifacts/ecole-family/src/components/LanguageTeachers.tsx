@@ -115,7 +115,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Skvělá volba pro ty, kteří začínají od nuly. Výuka je strukturovaná, přátelská a zaměřená na rychlé výsledky.",
     },
     {
-      photo: U("photo-1524504388940-b1c1722653e1"),
+      photo: "images/teacher-jan-cerny.png",
       name: "Jan Černý",
       spec: "Začátečníci & logika jazyka",
       langs: "Lektor (CZ)",
