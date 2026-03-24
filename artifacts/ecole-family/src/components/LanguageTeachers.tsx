@@ -64,7 +64,7 @@ const U = (id: string) => `https://images.unsplash.com/${id}?w=400&h=400&fit=cro
 export const LANG_TEACHERS: Record<string, Teacher[]> = {
   anglictina: [
     {
-      photo: U("photo-1507003211169-0a1dd7228f2d"),
+      photo: "images/teacher-anna-novakova.png",
       name: "Anna Nováková",
       spec: "Každodenní komunikace",
       langs: "Lektorka (CZ)",
