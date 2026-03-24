@@ -85,7 +85,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       quote: "Pomáhá studentům, kteří se vracejí k angličtině po delší pauze. Gramatiku vysvětluje jednoduše a srozumitelně.",
     },
     {
-      photo: U("photo-1517841905240-472988babdf9"),
+      photo: "images/teacher-tomas-kral.png",
       name: "Tomáš Král",
       spec: "Konverzace & odvaha mluvit",
       langs: "Lektor (CZ)",
