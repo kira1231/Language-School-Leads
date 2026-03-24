@@ -6,6 +6,7 @@ export interface Teacher {
   name: string;
   spec: string;
   langs: string;
+  level: string;
   quote: string;
 }
 
@@ -41,13 +42,21 @@ export function LanguageTeachersSection({ teachers }: LanguageTeachersProps) {
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2 mb-1">
+                <div className="flex items-start justify-between gap-2 mb-2">
                   <h4 className="text-lg font-bold leading-tight">{t.name}</h4>
                   <div className="flex items-center gap-0.5 shrink-0">
                     {[1,2,3,4,5].map(j => (
                       <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
+                </div>
+                <div className="flex flex-wrap gap-2 mb-3">
+                  <span className="text-xs font-semibold px-3 py-1 bg-primary/10 text-primary rounded-full">
+                    {t.spec}
+                  </span>
+                  <span className="text-xs font-semibold px-3 py-1 bg-secondary text-secondary-foreground rounded-full">
+                    {t.level}
+                  </span>
                 </div>
                 <p className="text-muted-foreground text-sm italic leading-relaxed">"{t.quote}"</p>
               </div>
@@ -68,6 +77,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Anna Nováková",
       spec: "Každodenní komunikace",
       langs: "Lektorka (CZ)",
+      level: "C1",
       quote: "Pomáhá studentům mluvit přirozeně v každodenních situacích. Zaměřuje se na praktickou komunikaci a jistotu při mluvení.",
     },
     {
@@ -75,6 +85,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Michael Brown",
       spec: "Business English",
       langs: "Rodilý mluvčí (UK)",
+      level: "Nativní C2",
       quote: "Specialista na business English a pracovní komunikaci. Pomůže vám připravit se na pohovory i práci v mezinárodním prostředí.",
     },
     {
@@ -82,6 +93,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Barbora Horáčková",
       spec: "Gramatika & návrat k angličtině",
       langs: "Lektorka (CZ)",
+      level: "C2",
       quote: "Pomáhá studentům, kteří se vracejí k angličtině po delší pauze. Gramatiku vysvětluje jednoduše a srozumitelně.",
     },
     {
@@ -89,6 +101,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Tomáš Král",
       spec: "Konverzace & odvaha mluvit",
       langs: "Lektor (CZ)",
+      level: "C1",
       quote: "Zaměřuje se na konverzaci a odbourání strachu z mluvení. Lekce jsou praktické a přátelské.",
     },
   ],
@@ -98,6 +111,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Lucie Martinová",
       spec: "Každodenní komunikace",
       langs: "Lektorka (CZ)",
+      level: "C2",
       quote: "Pomáhá studentům zvládnout každodenní komunikaci ve francouzštině. Ideální pro cestování i život ve Francii.",
     },
     {
@@ -105,6 +119,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Pierre Dubois",
       spec: "Konverzace & francouzská kultura",
       langs: "Rodilý mluvčí (FR)",
+      level: "Nativní C2",
       quote: "Zaměřuje se na konverzaci a francouzskou kulturu. Pomůže vám mluvit přirozeně a sebevědomě.",
     },
     {
@@ -112,13 +127,15 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Kateřina Marková",
       spec: "Francouzština pro začátečníky",
       langs: "Lektorka (CZ)",
+      level: "B2",
       quote: "Skvělá volba pro ty, kteří začínají od nuly. Výuka je strukturovaná, přátelská a zaměřená na rychlé výsledky.",
     },
     {
       photo: "images/teacher-jan-cerny.png",
       name: "Jan Černý",
-      spec: "Začátečníci & logika jazyka",
+      spec: "Gramatika & logika jazyka",
       langs: "Lektor (CZ)",
+      level: "C1",
       quote: "Vysvětluje jazyk logicky a srozumitelně. Skvělý pro začátečníky i mírně pokročilé.",
     },
   ],
@@ -128,6 +145,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Martina Veselá",
       spec: "Cestování & každodenní situace",
       langs: "Lektorka (CZ)",
+      level: "C1",
       quote: "Učí španělštinu pro cestování a každodenní situace. Lekce jsou lehké a zaměřené na mluvení.",
     },
     {
@@ -135,6 +153,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Carlos García",
       spec: "Plynulost & přirozená komunikace",
       langs: "Rodilý mluvčí (ES)",
+      level: "Nativní C2",
       quote: "Pomáhá studentům rozvíjet plynulost a přirozenou komunikaci. Zaměřuje se na praktický jazyk.",
     },
     {
@@ -142,6 +161,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Věra Procházková",
       spec: "Španělština pro začátečníky",
       langs: "Lektorka (CZ)",
+      level: "B2",
       quote: "Ideální pro studenty, kteří chtějí získat pevné základy španělštiny. Vysvětluje jednoduše a přehledně.",
     },
     {
@@ -149,6 +169,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Petr Dvořák",
       spec: "Jistota při mluvení",
       langs: "Lektor (CZ)",
+      level: "C2",
       quote: "Pomáhá studentům získat jistotu při mluvení. Lekce jsou dynamické a praktické.",
     },
   ],
@@ -158,6 +179,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Veronika Novotná",
       spec: "Němčina pro práci & život v DE",
       langs: "Lektorka (CZ)",
+      level: "C2",
       quote: "Specialistka na němčinu pro práci a život v Německu. Pomůže vám pochopit strukturu jazyka.",
     },
     {
@@ -165,6 +187,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Hans Müller",
       spec: "Pracovní komunikace",
       langs: "Rodilý mluvčí (DE)",
+      level: "Nativní",
       quote: "Zaměřuje se na komunikaci v pracovním prostředí a reálné situace.",
     },
     {
@@ -172,6 +195,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Jakub Procházka",
       spec: "Konverzace & jistota",
       langs: "Lektor (CZ)",
+      level: "C1",
       quote: "Pomáhá studentům rozmluvit se a získat jistotu při komunikaci.",
     },
     {
@@ -179,6 +203,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "František Šimánek",
       spec: "Gramatika & pevné základy",
       langs: "Lektor (CZ)",
+      level: "C1",
       quote: "Zaměřuje se na praktickou konverzaci a běžné situace v německy mluvících zemích. Lekce jsou konkrétní a efektivní.",
     },
   ],
@@ -188,6 +213,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Eva Svobodová",
       spec: "Cestování & radost z jazyka",
       langs: "Lektorka (CZ)",
+      level: "C2",
       quote: "Učí italštinu pro cestování a radost. Lekce jsou přirozené a zaměřené na mluvení.",
     },
     {
@@ -195,6 +221,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Marco Rossi",
       spec: "Plynulá komunikace",
       langs: "Rodilý mluvčí (IT)",
+      level: "Nativní C2",
       quote: "Pomáhá studentům mluvit plynule a sebevědomě v běžných situacích.",
     },
     {
@@ -202,6 +229,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Lucie Fišerová",
       spec: "Italština pro začátečníky",
       langs: "Lektorka (CZ)",
+      level: "B2",
       quote: "Pomáhá studentům zvládnout základy italštiny v přátelském prostředí. Ideální pro ty, kteří začínají od nuly.",
     },
     {
@@ -209,6 +237,7 @@ export const LANG_TEACHERS: Record<string, Teacher[]> = {
       name: "Lukáš Beneš",
       spec: "Konverzace & praktické použití",
       langs: "Lektor (CZ)",
+      level: "C1",
       quote: "Zaměřuje se na konverzaci a praktické použití jazyka.",
     },
   ],

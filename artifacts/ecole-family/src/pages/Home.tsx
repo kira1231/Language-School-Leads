@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { CheckCircle2, ArrowRight, MessageSquare, Briefcase, Plane, Globe2, Sparkles, Star } from "lucide-react";
+import { CheckCircle2, ArrowRight, MessageSquare, Briefcase, Plane, Globe2, Sparkles } from "lucide-react";
 import { getWhatsAppLink, WA_MESSAGES } from "@/config";
 import { useSEO } from "@/hooks/use-seo";
 import PricingBlock from "@/components/PricingBlock";
@@ -33,44 +33,6 @@ const LANGUAGES = [
   { id: "italstina", name: "Italština", flag: "🇮🇹", desc: "Zpěvná a krásná, pro radost ze života." },
 ];
 
-const TEACHERS = [
-  {
-    photo: "images/teacher-karolina.png",
-    name: "Karolína Nováková",
-    langs: "Francouzština · Angličtina",
-    spec: "Konverzace a výslovnost",
-    level: "C2",
-    quote: "Lekce se mnou jsou jako rozhovor u kávy. Zaměříme se na to, co potřebujete v praxi.",
-    rating: 5,
-  },
-  {
-    photo: "images/teacher-tomas.png",
-    name: "Tomáš Kratochvíl",
-    langs: "Angličtina · Němčina",
-    spec: "Business angličtina",
-    level: "C2",
-    quote: "Strukturovaný a přímý přístup. Rychle vás připravím na pracovní výzvy.",
-    rating: 5,
-  },
-  {
-    photo: "images/teacher-elena.png",
-    name: "Elena Vasylyeva",
-    langs: "Španělština · Italština",
-    spec: "Začátečníci a A2–B1",
-    level: "C1/C2",
-    quote: "Předám vám energii jižních národů. Zbavíte se strachu z dělání chyb.",
-    rating: 5,
-  },
-  {
-    photo: "images/teacher-marek.png",
-    name: "Marek Žídek",
-    langs: "Němčina",
-    spec: "Gramatika a struktura",
-    level: "Nativní C2",
-    quote: "Němčina dává smysl. Ukážu vám její logiku přirozeně, bez biflování.",
-    rating: 5,
-  },
-];
 
 export default function Home() {
   useSEO({
@@ -226,46 +188,6 @@ export default function Home() {
       </section>
 
       <PricingBlock />
-
-      {/* TEACHERS */}
-      <section className="py-28 bg-white border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-5">Vaši lektoři</h2>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto">Vybrali jsme lidi, se kterými si budete chtít povídat.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {TEACHERS.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="glass-panel p-6 rounded-3xl flex gap-5 hover:shadow-hover transition-all duration-300 border border-border/60 hover:border-primary/20">
-                <div className="shrink-0">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${t.photo}`}
-                    alt={t.name}
-                    className="w-20 h-20 rounded-2xl object-cover shadow-md"
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-2 mb-1">
-                    <h4 className="text-lg font-bold leading-tight">{t.name}</h4>
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      {Array.from({ length: t.rating }).map((_, j) => (
-                        <Star key={j} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-primary/10 text-primary rounded-full">{t.langs}</span>
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-secondary text-secondary-foreground rounded-full">{t.spec}</span>
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-muted text-muted-foreground rounded-full">{t.level}</span>
-                  </div>
-                  <p className="text-muted-foreground text-sm italic leading-relaxed">"{t.quote}"</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* TESTIMONIALS */}
       <section className="py-24 bg-secondary">
