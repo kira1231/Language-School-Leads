@@ -7,7 +7,7 @@ import FaqAccordion, { COMMON_FAQS } from "./FaqAccordion";
 import LanguageQuiz, { QUIZ_DATA } from "./LanguageQuiz";
 import { LanguageTeachersSection, LANG_TEACHERS } from "./LanguageTeachers";
 import { WHO_FOR_DATA, BENEFITS_DATA } from "@/data/langData";
-import { Clock, MessageSquare, Mic2, Gauge, User } from "lucide-react";
+import { Clock, MessageSquare, Mic2, Gauge, User, TrendingUp } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { motion } from "framer-motion";
 
@@ -54,6 +54,11 @@ const ADVANTAGES = [
     icon: Gauge,
     title: "Vlastní tempo",
     desc: "Příliš rychle nebo příliš pomalu? Tempo nastavujeme přesně tak, jak potřebujete.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Měřitelný pokrok",
+    desc: "Každá lekce vás posouvá dál. Pravidelně vyhodnocujeme vaše zlepšení, abyste vždy viděli reálné výsledky své investice do vzdělání.",
   },
 ];
 
@@ -230,7 +235,7 @@ export default function CourseTemplate({
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Naše výhody</h2>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Pět věcí, díky kterým výuka u nás funguje jinak než jinde.
+              Šest věcí, díky kterým výuka u nás funguje jinak než jinde.
             </p>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
