@@ -32,3 +32,16 @@ export const SubmitLeadResponse = zod.object({
   success: zod.boolean(),
   message: zod.string(),
 });
+
+export const SubmitContactBody = zod.object({
+  name: zod.string().min(1),
+  email: zod.string().email(),
+  phone: zod.string().optional(),
+  language: zod.string(),
+  message: zod.string().optional(),
+});
+
+export const SubmitContactResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});
